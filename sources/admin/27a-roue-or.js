@@ -4,6 +4,41 @@
  *  (Même code que sur la caisse, sources/caisse/28a-roue-sans-appli.js.)
  * ═══════════════════════════════════════════════════════════════════════ */
 
+// v3.2 Rev 4 : vrais instruments (fichiers sons/noel-*.mp3, Fluid R3 — Frank Wen, CC BY 3.0).
+// Chargés à l'ouverture de la roue ; tant qu'ils ne sont pas prêts (ou hors connexion), la musique de synthèse prend le relais.
+var SONS_ROUE = {},
+  chargerSonsRoue = () => {
+    if (SONS_ROUE.lance) return;
+    SONS_ROUE.lance = !0;
+    let O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!O) return;
+    let dec = new O(2, 1, 44100);
+    ["boucle", "gagne", "perdu"].forEach((n) =>
+      fetch("sons/noel-" + n + ".mp3")
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+        .then((b) => new Promise((ok, ko) => dec.decodeAudioData(b, ok, ko)))
+        .then((b) => (SONS_ROUE[n] = b))
+        .catch(() => {}),
+    );
+  },
+  jouerSonRoue = (e, n, boucle) => {
+    let b = SONS_ROUE[n];
+    if (!e || !b) return null;
+    try {
+      let s = e.createBufferSource(),
+        g = e.createGain();
+      (s.buffer = b), (s.loop = !!boucle), (g.gain.value = 0.9), s.connect(g).connect(e.destination), s.start(e.currentTime + 0.02);
+      return () => {
+        try {
+          let t = e.currentTime;
+          g.gain.setValueAtTime(g.gain.value, t), g.gain.linearRampToValueAtTime(1e-4, t + 0.4), s.stop(t + 0.45);
+        } catch {}
+      };
+    } catch {
+      return null;
+    }
+  };
+
 // Instruments de synthèse (aucun fichier son à télécharger).
 function instrumentsPapier(e, sortie) {
   let note = (f, t, d, type, vol, vib) => {
@@ -43,6 +78,8 @@ function instrumentsPapier(e, sortie) {
 function musiqueSuspense() {
   let e = Qi;
   if (!e) return () => {};
+  let vrai = jouerSonRoue(e, "boucle", !0);
+  if (vrai) return vrai;
   try {
     let sortie = e.createGain();
     (sortie.gain.value = 0.5), sortie.connect(e.destination);
@@ -98,6 +135,7 @@ function musiqueSuspense() {
 function jinglePapier(g) {
   let e = Qi;
   if (!e) return;
+  if (jouerSonRoue(e, g ? "gagne" : "perdu")) return;
   try {
     let sortie = e.createGain();
     (sortie.gain.value = 0.6), sortie.connect(e.destination);

@@ -1,0 +1,7 @@
+Sons de la roue de Noël (noel-boucle.mp3, noel-gagne.mp3, noel-perdu.mp3)
+
+Mélodie : « Jingle Bells » (Vive le vent), James Lord Pierpont, 1857 — domaine public.
+Arrangement : réalisé pour l'Épicerie Raddonnaise.
+Instruments : Fluid R3 GM soundfont, Frank Wen — licence Creative Commons Attribution 3.0
+(https://creativecommons.org/licenses/by/3.0/), échantillons issus de
+https://github.com/gleitz/midi-js-soundfonts.

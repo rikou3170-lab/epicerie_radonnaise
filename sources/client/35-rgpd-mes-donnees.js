@@ -114,6 +114,12 @@ function PageLegale({ type, d, onClose }) {
               React.default.createElement("br", null),
               "Données : Firebase — Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande — Tél. +353 1 543 1000.",
             ),
+            React.default.createElement(s, null, "Crédits"),
+            React.default.createElement(
+              "p",
+              null,
+              "Sons de la roue de Noël : « Jingle Bells » (J. L. Pierpont, 1857, domaine public), instruments Fluid R3 de Frank Wen, licence Creative Commons BY 3.0.",
+            ),
             React.default.createElement(s, null, "Réclamations et médiation"),
             React.default.createElement(
               "p",

@@ -46,7 +46,7 @@ function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere, nom }) {
     [h, p] = L9(),
     m = tours[o],
     finM = (0, K.useRef)(null),
-    _fin = (0, K.useEffect)(() => () => finM.current?.(), []),
+    _fin = (0, K.useEffect)(() => (chargerSonsRoue(), () => finM.current?.()), []),
     w = () => {
       zS(),
         finM.current?.(),
