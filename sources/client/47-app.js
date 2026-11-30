@@ -3,11 +3,13 @@
  * ═══════════════════════════════════════════════════════════════════════ */
 
 // Appli client : données, carte, onglets, fenêtres et alertes.
-// v3.2a : menu de test caché — 10 appuis rapides sur la pomme de l'accueil. Démo seulement : rien n'est enregistré.
+// v3.2b : menu de test caché — 10 appuis rapides sur une pomme (en-tête ou accueil). Démo seulement : rien n'est enregistré.
+// (iPhone : « touch-action: manipulation » empêche le double appui de zoomer et d'avaler les appuis)
 var appuisPomme = [],
+  STYLE_POMME_TEST = { touchAction: "manipulation", cursor: "pointer", WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" },
   appuiPommeTest = () => {
     let n = Date.now();
-    (appuisPomme = [...appuisPomme.filter((x) => n - x < 5e3), n]),
+    (appuisPomme = [...appuisPomme.filter((x) => n - x < 8e3), n]),
       appuisPomme.length >= 10 && ((appuisPomme = []), window.dispatchEvent(new Event("epicerie-menu-test")));
   };
 function MenuTest({ onRoue, onClose }) {
@@ -479,7 +481,7 @@ function App() {
     React.default.createElement(
       "header",
       { className: "top" },
-      React.default.createElement("img", { src: LOGO, alt: "" }),
+      React.default.createElement("img", { src: LOGO, alt: "", onClick: appuiPommeTest, style: STYLE_POMME_TEST, draggable: !1 }),
       xe?.magie && React.default.createElement(SvgBonnet, { taille: 30, style: { left: 30, top: 1 } }),
       Qe === "halloween" &&
         React.default.createElement(SvgChapeauSorciere, { taille: 30, style: { left: 28, top: 0 } }),

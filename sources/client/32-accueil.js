@@ -481,7 +481,7 @@ function Accueil({
       "div",
       { className: "hero" },
       // v3.2a : 10 appuis rapides sur la pomme = menu de test caché (pour Eric, aucune donnée enregistrée)
-      React.default.createElement("img", { src: LOGO, alt: "", onClick: appuiPommeTest }),
+      React.default.createElement("img", { src: LOGO, alt: "", onClick: appuiPommeTest, style: STYLE_POMME_TEST, draggable: !1 }),
       React.default.createElement(
         "div",
         { className: "hero-t" },

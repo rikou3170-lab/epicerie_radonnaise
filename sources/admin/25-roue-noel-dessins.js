@@ -11,7 +11,6 @@ var K = en(hn()),
     periode: 0,
     annonce: null,
     tirages: [
-      { id: "t1", date: "2026-12-15", titre: "Tirage de mi-décembre" },
       { id: "t2", date: "2026-12-24", titre: "Grand tirage du 24 décembre" },
     ],
   },
