@@ -481,7 +481,7 @@ function App() {
     React.default.createElement(
       "header",
       { className: "top" },
-      React.default.createElement("img", { src: LOGO, alt: "", onClick: appuiPommeTest, style: STYLE_POMME_TEST, draggable: !1 }),
+      React.default.createElement("img", { src: LOGO, alt: "", onPointerUp: appuiPommeTest, style: STYLE_POMME_TEST, draggable: !1 }),
       xe?.magie && React.default.createElement(SvgBonnet, { taille: 30, style: { left: 30, top: 1 } }),
       Qe === "halloween" &&
         React.default.createElement(SvgChapeauSorciere, { taille: 30, style: { left: 28, top: 0 } }),
