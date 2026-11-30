@@ -1,6 +1,6 @@
 # Registre des traitements — Épicerie Raddonnaise
 
-Mis à jour le 12 novembre 2026
+Mis à jour le 30 novembre 2026
 
 Ce registre liste les données personnelles que l'épicerie garde sur ses clients, pourquoi, et combien de temps (article 30 du RGPD). À conserver et à montrer en cas de contrôle de la CNIL.
 
@@ -16,7 +16,7 @@ Ce registre liste les données personnelles que l'épicerie garde sur ses client
 
 ## Les traitements
 
-Sept traitements, tous liés au service rendu aux clients : aucune prospection, aucune revente, aucune donnée bancaire.
+Huit traitements, tous liés au service rendu aux clients : aucune prospection, aucune revente, aucune donnée bancaire.
 
 | Traitement | Pourquoi | Données | Base légale | Durée de conservation |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ Sept traitements, tous liés au service rendu aux clients : aucune prospection, 
 | Réservations | Mettre de côté un produit ou un plat du jour | Nom, téléphone, produit, quantité | Exécution de la réservation (art. 6.1.b) | 1 an après le retrait |
 | Messagerie | Répondre aux clients | Nom, téléphone, messages | Exécution du service (art. 6.1.b) | 1 an après le dernier échange |
 | Notifications | Prévenir des commandes, messages et (si coché) des bons plans | Identifiant technique du téléphone, choix bons plans | Consentement (art. 6.1.a) | Jusqu'à la désactivation |
+| Roue de Noël sans appli | Faire participer au jeu les clients à la carte papier | Prénom, nom, nombre de tickets | Participation au jeu (art. 6.1.b) | Effacé automatiquement après le dernier tirage |
 | Statistiques | Savoir ce qui intéresse les clients | Compteurs anonymes (aucun nom ni identifiant) | Intérêt légitime (art. 6.1.f) | 13 mois |
 | Sauvegarde | Ne pas perdre les données en cas de panne | Copie de toute la base | Intérêt légitime (art. 6.1.f) | 8 semaines (une copie par semaine) |
 

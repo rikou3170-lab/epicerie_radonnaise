@@ -354,7 +354,7 @@ function ReglementRoue({ onClose }) {
       K.default.createElement(
         "li",
         null,
-        "Les tours pas encore joués sont gardés : vous pouvez les jouer plus tard dans l'application. Sans téléphone, vous participez aussi : le résultat s'affiche à la caisse.",
+        "Les tours pas encore joués sont gardés : vous pouvez les jouer plus tard dans l'application. Sans téléphone, vous participez aussi : le résultat s'affiche à la caisse. Sans l'application (carte papier), l'épicerie inscrit votre prénom et votre nom à la caisse et fait tourner la roue avec vous ; ces informations sont effacées après le dernier tirage.",
       ),
       K.default.createElement(
         "li",

@@ -45,9 +45,10 @@ var Sk = ({ c }) => {
         );
 
 // Journal du jour : passages, recherche, annulation d'un tampon.
-function JournalCaisse({ clients, roue, script, onClose }) {
+function JournalCaisse({ clients, roue, script, onClose, papier = [] }) {
   let i = $s(roue),
-    o = SE(clients, i).sort((N, v) => v.tickets - N.tickets || yi(N).localeCompare(yi(v), "fr")),
+    // v3.2 : les joueurs « sans appli » (carte papier) participent avec les clients de l'appli
+    o = [...SE(clients, i), ...participantsPapier(papier, roue)].sort((N, v) => v.tickets - N.tickets || yi(N).localeCompare(yi(v), "fr")),
     s = o.reduce((N, v) => N + v.tickets, 0),
     a =
       i.tirages
@@ -91,15 +92,18 @@ function JournalCaisse({ clients, roue, script, onClose }) {
           .join(""),
         v = a?.titre || "Tirage au sort de Noël",
         A = Date.now(),
-        D = writeBatch(db);
+        D = writeBatch(db),
+        // v3.2 : après le dernier tirage prévu, les noms des joueurs sans appli sont effacés (RGPD)
+        dernier = !i.tirages.some((w) => !w.fait && w.id !== a?.id);
+      dernier && papier.forEach((w) => D.delete(doc2(db, "tirages", w.id)));
       if (
         (D.set(doc2(db, "tirages", N), {
           cree: A,
           titre: v,
           periode: i.periode,
-          gagnant: { id: h.id, prenom: h.prenom, nom: h.nom },
+          gagnant: { id: h.id, prenom: h.prenom, nom: h.nom, ...(h.papier ? { papier: !0 } : {}) },
           total: s,
-          participants: o.map((w) => ({ id: w.id, prenom: w.prenom, t: w.tickets })),
+          participants: o.map((w) => ({ id: w.id, prenom: w.prenom, t: w.tickets, ...(w.papier ? { papier: !0 } : {}) })),
         }),
         D.set(
           CONFIG_REF,
@@ -170,7 +174,7 @@ function JournalCaisse({ clients, roue, script, onClose }) {
             React.default.createElement(
               "div",
               { key: N.id },
-              React.default.createElement("span", null, yi(N)),
+              React.default.createElement("span", null, yi(N), N.papier ? " 📄" : ""),
               React.default.createElement("b", null, N.tickets, " ticket", N.tickets > 1 ? "s" : ""),
             ),
           ),
@@ -196,7 +200,7 @@ function JournalCaisse({ clients, roue, script, onClose }) {
         React.default.createElement(
           "div",
           { className: "regle" },
-          "Le gagnant est tiré au hasard par l'appli : chaque ticket est une chance. Ici, nom et prénom s'affichent. Dans l'appli des clients, seul le prénom du gagnant est annoncé.",
+          "Le gagnant est tiré au hasard par l'appli : chaque ticket est une chance. 📄 = joueur sans appli (carte papier). Ici, nom et prénom s'affichent. Dans l'appli des clients, seul le prénom du gagnant est annoncé.",
         ),
       ),
     u === "annonce" &&
@@ -266,9 +270,7 @@ function JournalCaisse({ clients, roue, script, onClose }) {
           "div",
           { className: "tot", style: { marginTop: 6 } },
           yi(h),
-          " est prévenu",
-          "(e)",
-          " par e-mail et notification.",
+          h.papier ? " joue sans appli : prévenez-le(la) de vive voix." : " est prévenu(e) par e-mail et notification.",
           React.default.createElement("br", null),
           "L'appli annonce le gagnant à tous les clients (prénom seulement).",
         ),

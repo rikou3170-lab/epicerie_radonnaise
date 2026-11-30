@@ -64,6 +64,7 @@ function HistoriqueCaisse({ id }) {
 // Écran de caisse : client trouvé par scan ou recherche, tampons, cadeaux, roue de Noël.
 function EcranCaisse({ user, clients, charge, fid, maj, script, roue, renvois = {} }) {
   let a = MENTION_EXCLUSIONS(fid),
+    papier = usePapier(!!roue),
     [u, c] = (0, React.useState)("scan"),
     [d, f] = (0, React.useState)(1),
     [h, B] = (0, React.useState)(null),
@@ -559,8 +560,15 @@ function EcranCaisse({ user, clients, charge, fid, maj, script, roue, renvois = 
               "button",
               { className: "btn gh", style: { marginTop: 12 }, onClick: () => c("tirage") },
               "🎄 Tirage au sort de Noël (",
-              SE(clients, roue).reduce((R, te) => R + te.tickets, 0),
+              SE(clients, roue).reduce((R, te) => R + te.tickets, 0) + participantsPapier(papier, roue).reduce((R, te) => R + te.tickets, 0),
               " tickets)",
+            ),
+          roue &&
+            tv(roue) &&
+            React.default.createElement(
+              "button",
+              { className: "btn gh", style: { marginTop: 10 }, onClick: () => c("papier") },
+              "🎡 Roue sans appli (carte papier)",
             ),
           React.default.createElement(
             "div",
@@ -882,8 +890,10 @@ function EcranCaisse({ user, clients, charge, fid, maj, script, roue, renvois = 
         clients,
         roue,
         script,
+        papier,
         onClose: P,
       }),
+    u === "papier" && React.default.createElement(RoueSansAppli, { roue, papier, onClose: P }),
     u === "cadeau" &&
       h &&
       React.default.createElement(
