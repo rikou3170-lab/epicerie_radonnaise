@@ -109,10 +109,10 @@ function BandeauMaj({ dispo }) {
             "b",
             { style: { display: "block", fontSize: 13.5 } },
             "Nouvelle version ",
-            dispo,
+            nomVersion(dispo),
           ),
           "Vous avez la version ",
-          VERSION,
+          nomVersion(VERSION),
           ".",
         ),
         Xn.default.createElement(

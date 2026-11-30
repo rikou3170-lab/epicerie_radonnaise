@@ -6,7 +6,7 @@
 import fs from "fs"; import path from "path"; import { execFileSync } from "child_process";
 const racine = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const nouv = process.argv[2];
-if (!/^\d+\.\d+[a-z]?$/.test(nouv || "")) { console.error("Usage : node sources/publier.mjs 2.38"); process.exit(1); }
+if (!/^\d+\.\d+([a-z]|r\d+)?$/.test(nouv || "")) { console.error("Usage : node sources/publier.mjs 3.2r1  (3.2 Rev 1)"); process.exit(1); }
 const anc = JSON.parse(fs.readFileSync(path.join(racine, "version.json"), "utf8")).version;
 const remplacer = (fichier, a, b) => {
   const t = fs.readFileSync(fichier, "utf8"); const n = t.split(a).length - 1;

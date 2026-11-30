@@ -109,10 +109,10 @@ function BandeauMaj({ dispo }) {
             "b",
             { style: { display: "block", fontSize: 13.5 } },
             "Nouvelle version ",
-            dispo,
+            nomVersion(dispo),
           ),
           "Vous avez la version ",
-          VERSION,
+          nomVersion(VERSION),
           ".",
         ),
         Rt.default.createElement(
@@ -155,16 +155,16 @@ function BoutonMaj({ className = "btn gh", style }) {
           setEtat("Recherche…");
           let s = await versionEnLigne();
           s && s !== VERSION
-            ? (setEtat("Installation de la version " + s + "…"), b2())
+            ? (setEtat("Installation de la version " + nomVersion(s) + "…"), b2())
             : setEtat(
                 s
-                  ? "Vous avez déjà la dernière version (" + VERSION + ")"
+                  ? "Vous avez déjà la dernière version (" + nomVersion(VERSION) + ")"
                   : "Impossible de vérifier : pas de connexion internet",
               );
         },
       },
       "Rechercher une mise à jour · v",
-      VERSION,
+      nomVersion(VERSION),
     ),
     etat &&
       Rt.default.createElement(

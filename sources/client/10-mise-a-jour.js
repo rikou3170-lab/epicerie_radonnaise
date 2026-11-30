@@ -1,3 +1,6 @@
+// v3.2 Rev 1 : affichage du numéro « 3.2r1 » en « 3.2 Rev 1 » (le numéro technique reste sans espace).
+var nomVersion = (v) => String(v || "").replace(/^(\d+\.\d+)r(\d+)$/, "$1 Rev $2");
+
 /* ═══════════════════════════════════════════════════════════════════════
  *  MISE À JOUR DE L'APPLI — compare la version installée avec version.json et propose de recharger.
  * ═══════════════════════════════════════════════════════════════════════ */
@@ -107,10 +110,10 @@ function BandeauMaj({ dispo }) {
             "b",
             { style: { display: "block", fontSize: 13.5 } },
             "Nouvelle version ",
-            dispo,
+            nomVersion(dispo),
           ),
           "Vous avez la version ",
-          VERSION,
+          nomVersion(VERSION),
           ".",
         ),
         $t.default.createElement(
@@ -153,16 +156,16 @@ function BoutonMaj({ className = "btn gh", style }) {
           setEtat("Recherche…");
           let o = await versionEnLigne();
           o && o !== VERSION
-            ? (setEtat("Installation de la version " + o + "…"), Wy())
+            ? (setEtat("Installation de la version " + nomVersion(o) + "…"), Wy())
             : setEtat(
                 o
-                  ? "Vous avez déjà la dernière version (" + VERSION + ")"
+                  ? "Vous avez déjà la dernière version (" + nomVersion(VERSION) + ")"
                   : "Impossible de vérifier : pas de connexion internet",
               );
         },
       },
       "Rechercher une mise à jour · v",
-      VERSION,
+      nomVersion(VERSION),
     ),
     etat &&
       $t.default.createElement(
