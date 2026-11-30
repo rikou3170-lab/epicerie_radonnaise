@@ -293,8 +293,8 @@ function VM() {
           h = (((360 - (u * gr + d)) % 360) + 360) % 360,
           f = n.current,
           m = ((f % 360) + 360) % 360,
-          E = f + 360 * 5 + ((h - m + 360) % 360),
-          F = 6e3,
+          E = f + 360 * 10 + ((h - m + 360) % 360),
+          F = 12e3,
           D = performance.now(),
           M = Math.floor((f + gr / 2) / gr),
           C = (A) => {

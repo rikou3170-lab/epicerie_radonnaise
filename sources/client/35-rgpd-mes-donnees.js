@@ -393,8 +393,16 @@ var s9 = (t) => {
 function ParticipationRoue({ moi, d }) {
   let [n, r] = (0, React.useState)(""),
     i = d.roue ? l2(d.roue) : null;
-  if (!i || !i.active || (i.fin && cO() > i.fin)) return null;
+  // v3.2 Rev 3 : visible seulement pendant la période de la roue (pas avant le début ni après la fin)
+  if (!i || !i.active || (i.debut && cO() < i.debut) || (i.fin && cO() > i.fin)) return null;
   let o = async (s) => {
+    if (
+      s &&
+      !(await p0("Ne plus participer à la roue de Noël ? Vous n'aurez plus de tour de roue à vos passages en caisse.", {
+        oui: "Ne plus participer",
+      }))
+    )
+      return;
     r("…");
     try {
       await setDoc(doc2(db, "clients", moi.ref), s ? { roueNon: !0, roueAJouer: [] } : { roueNon: !1 }, {

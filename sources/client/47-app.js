@@ -13,6 +13,7 @@ var appuisPomme = [],
       appuisPomme.length >= 10 && ((appuisPomme = []), window.dispatchEvent(new Event("epicerie-menu-test")));
   };
 function MenuTest({ onRoue, onClose }) {
+  // onRoue("g") = tour gagnant, ("p") = tour perdant, ("h") = au hasard
   return React.default.createElement(
     "div",
     { className: "roue-fond pap-fond", role: "dialog", "aria-modal": "true", "aria-label": "Menu de test" },
@@ -22,7 +23,9 @@ function MenuTest({ onRoue, onClose }) {
       { className: "roue-in" },
       React.default.createElement("h2", null, "Menu de test"),
       React.default.createElement("p", null, "Fonctions cachées pour essayer l'appli. Rien n'est enregistré, aucun ticket n'est donné."),
-      React.default.createElement("button", { className: "roue-b", onClick: onRoue }, "🎡 Tester la roue de Noël"),
+      React.default.createElement("button", { className: "roue-b", onClick: () => onRoue("g") }, "🎫 Voir un tour gagnant"),
+      React.default.createElement("button", { className: "roue-b", onClick: () => onRoue("p") }, "Voir un tour perdant"),
+      React.default.createElement("button", { className: "roue-b", onClick: () => onRoue("h") }, "🎡 Tour au hasard"),
       React.default.createElement("button", { className: "roue-lien", onClick: onClose }, "Fermer"),
     ),
   );
@@ -639,7 +642,7 @@ function App() {
       ),
     menuTest === "menu" &&
       React.default.createElement(MenuTest, {
-        onRoue: () => setMenuTest("roue" + Date.now()),
+        onRoue: (r) => setMenuTest("roue-" + r + "-" + Date.now()),
         onClose: () => setMenuTest(""),
       }),
     menuTest.startsWith("roue") &&
@@ -652,10 +655,19 @@ function App() {
           demo: !0,
           premiere: !1,
           // résultat tiré au hasard (une chance sur deux), comme une vraie partie
-          tours: [{ g: crypto.getRandomValues(new Uint32Array(1))[0] % 2 === 0, t: 0 }],
+          tours: [
+            {
+              g: menuTest.startsWith("roue-g")
+                ? !0
+                : menuTest.startsWith("roue-p")
+                  ? !1
+                  : crypto.getRandomValues(new Uint32Array(1))[0] % 2 === 0,
+              t: 0,
+            },
+          ],
           tickets: null,
           nom: e?.nom || "",
-          onFini: () => setMenuTest(""),
+          onFini: () => setMenuTest("menu"),
         }),
       ),
     ds,

@@ -310,8 +310,8 @@ function L9() {
           h = (((360 - (u * br + d)) % 360) + 360) % 360,
           p = n.current,
           m = ((p % 360) + 360) % 360,
-          w = p + 360 * 5 + ((h - m + 360) % 360),
-          E = 6e3,
+          w = p + 360 * 10 + ((h - m + 360) % 360),
+          E = 12e3,
           A = performance.now(),
           S = Math.floor((p + br / 2) / br),
           _ = (I) => {

@@ -39,7 +39,7 @@ function instrumentsPapier(e, sortie) {
   return { note, kick, charley };
 }
 
-// Musique dansante en boucle pendant que la roue tourne ; renvoie la fonction qui l'arrête (fondu).
+// Musique de Noël en boucle pendant que la roue tourne ; renvoie la fonction qui l'arrête (fondu).
 function musiqueSuspense() {
   let e = $i;
   if (!e) return () => {};
@@ -47,23 +47,38 @@ function musiqueSuspense() {
     let sortie = e.createGain();
     (sortie.gain.value = 0.5), sortie.connect(e.destination);
     let { note, kick, charley } = instrumentsPapier(e, sortie),
-      croche = 60 / 126 / 2,
-      basses = [131, 110, 87, 98],
-      melodie = [
-        [523, 659, 784, 659, 880, 784, 659, 784],
-        [440, 523, 659, 523, 784, 659, 523, 659],
-        [440, 523, 698, 523, 880, 698, 523, 698],
-        [494, 587, 784, 587, 988, 880, 784, 587],
+      // « Jingle Bells » (J. Pierpont, 1857, domaine public) façon boîte à musique + grelots de traîneau
+      croche = 60 / 150 / 2,
+      C = 523, D = 587, E = 659, F = 698, G = 784,
+      // [note, durée en croches] — 16 mesures de 8 croches
+      air = [
+        [E, 2], [E, 2], [E, 4], [E, 2], [E, 2], [E, 4], [E, 2], [G, 2], [C, 3], [D, 1], [E, 8],
+        [F, 2], [F, 2], [F, 3], [F, 1], [F, 2], [E, 2], [E, 2], [E, 1], [E, 1], [E, 2], [D, 2], [D, 2], [E, 2], [D, 4], [G, 4],
+        [E, 2], [E, 2], [E, 4], [E, 2], [E, 2], [E, 4], [E, 2], [G, 2], [C, 3], [D, 1], [E, 8],
+        [F, 2], [F, 2], [F, 3], [F, 1], [F, 2], [E, 2], [E, 2], [E, 1], [E, 1], [G, 2], [G, 2], [F, 2], [D, 2], [C, 8],
       ],
+      // basse par mesure (fondamentale / quinte sur les temps)
+      accords = [[131, 196], [131, 196], [131, 196], [131, 196], [175, 262], [131, 196], [196, 294], [196, 294],
+        [131, 196], [131, 196], [131, 196], [131, 196], [175, 262], [131, 196], [196, 294], [131, 196]],
+      departs = air.reduce((a, [, d], i) => (a.push(i ? a[i - 1] + air[i - 1][1] : 0), a), []),
+      total = 128,
       pas = 0,
       prochain = e.currentTime + 0.05,
       minuterie = setInterval(() => {
         // on prépare les notes 0,3 s à l'avance
         for (; prochain < e.currentTime + 0.3; ) {
-          let m = Math.floor(pas / 8) % 4,
-            b = pas % 8;
-          b % 2 === 0 ? kick(prochain) : (charley(prochain), note(basses[m], prochain, croche * 0.9, "sawtooth", 0.18));
-          note(melodie[m][b], prochain, croche * 0.85, "square", 0.07), pas++, (prochain += croche);
+          let p = pas % total,
+            m = Math.floor(p / 8),
+            b = p % 8,
+            i = departs.indexOf(p);
+          // grelots sur chaque croche, basse sur les temps
+          charley(prochain);
+          b % 2 === 0 && note(accords[m][(b / 2) % 2], prochain, croche * 1.6, "triangle", 0.22);
+          // mélodie : clochette (son pur + octave) pour les notes qui commencent ici
+          i >= 0 &&
+            (note(air[i][0], prochain, croche * Math.max(1.2, air[i][1] * 0.9), "triangle", 0.16),
+            note(air[i][0] * 2, prochain, croche * 1.1, "sine", 0.05));
+          pas++, (prochain += croche);
         }
       }, 80);
     return () => {
