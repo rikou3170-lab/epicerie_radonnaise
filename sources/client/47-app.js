@@ -34,8 +34,15 @@ function App() {
   let t = useShop(),
     [menuTest, setMenuTest] = (0, React.useState)(""),
     _menuTest = (0, React.useEffect)(() => {
-      let f = () => setMenuTest("menu");
-      return window.addEventListener("epicerie-menu-test", f), () => window.removeEventListener("epicerie-menu-test", f);
+      let f = () => setMenuTest("menu"),
+        g = () => setMenuTest("regl");
+      return (
+        window.addEventListener("epicerie-menu-test", f),
+        window.addEventListener("epicerie-reglement-roue", g),
+        () => {
+          window.removeEventListener("epicerie-menu-test", f), window.removeEventListener("epicerie-reglement-roue", g);
+        }
+      );
     }, []),
     [e, n] = useMoi(),
     [r, i] = (0, React.useState)(!1),
@@ -639,6 +646,17 @@ function App() {
             } catch {}
           },
         }),
+      ),
+    menuTest === "regl" &&
+      React.default.createElement(
+        "div",
+        { className: "roue-fond pap-fond", role: "dialog", "aria-modal": "true", "aria-label": "Règlement de la roue de Noël" },
+        React.default.createElement("style", null, JI + CSS_PAPIER),
+        React.default.createElement(
+          "div",
+          { className: "roue-in" },
+          React.default.createElement(ReglementRoue, { onClose: () => setMenuTest("") }),
+        ),
       ),
     menuTest === "menu" &&
       React.default.createElement(MenuTest, {

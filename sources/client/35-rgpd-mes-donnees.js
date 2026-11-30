@@ -435,6 +435,16 @@ function ParticipationRoue({ moi, d }) {
         null,
         moi.roueNon ? "Vous ne participez pas." : "Vous participez : un tour de roue à chaque passage en caisse avec tampon.",
       ),
+      // v3.2 Rev 5 : règlement consultable à tout moment pendant le jeu (ouvert en plein écran par l'appli)
+      React.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => window.dispatchEvent(new Event("epicerie-reglement-roue")),
+          style: { display: "block", background: "none", border: "none", padding: 0, marginTop: 4, font: "inherit", fontSize: 13, color: "inherit", textDecoration: "underline", cursor: "pointer" },
+        },
+        "Lire le règlement du jeu",
+      ),
     ),
     React.default.createElement(
       "button",
