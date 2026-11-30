@@ -104,8 +104,9 @@ function RouePapierSvg({ angle = 0, taille = 300, tourne }) {
       React.default.createElement(
         "radialGradient",
         { id: "pv", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "scale(100)" },
-        React.default.createElement("stop", { offset: ".25", stopColor: "#3E8E3A" }),
-        React.default.createElement("stop", { offset: "1", stopColor: "#1F6B2B" }),
+        React.default.createElement("stop", { offset: ".15", stopColor: "#FFF3C4" }),
+        React.default.createElement("stop", { offset: ".55", stopColor: "#F2C14E" }),
+        React.default.createElement("stop", { offset: "1", stopColor: "#B8860B" }),
       ),
       React.default.createElement(
         "radialGradient",
@@ -161,7 +162,7 @@ function RouePapierSvg({ angle = 0, taille = 300, tourne }) {
               textAnchor: "middle",
               dominantBaseline: "central",
               style: { fontFamily: "'Nunito', system-ui, sans-serif", fontWeight: 900, fontSize: 15, letterSpacing: 1.5 },
-              fill: "#FFFFFF",
+              fill: gagne ? "#7A1020" : "#FFFFFF",
             },
             gagne ? "GAGNÉ" : "PERDU",
           ),
@@ -169,10 +170,165 @@ function RouePapierSvg({ angle = 0, taille = 300, tourne }) {
       }),
     ),
     React.default.createElement("circle", { r: "22", fill: "url(#por)", stroke: "#FFF3C4", strokeWidth: "2" }),
-    React.default.createElement("text", { textAnchor: "middle", dominantBaseline: "central", fontSize: "24" }, "❄️"),
+    React.default.createElement("path", {
+      d: "M0 -13 L3.8 -4.2 L13.2 -4 L5.9 1.9 L8.2 11.2 L0 6 L-8.2 11.2 L-5.9 1.9 L-13.2 -4 L-3.8 -4.2 Z",
+      fill: "#7A1020",
+    }),
     React.default.createElement("path", { d: "M0 -100 L-11 -124 L11 -124 Z", fill: "url(#por)", stroke: "#7A5A0B", strokeWidth: "1.5" }),
   );
 }
+
+// Sons (v3.2a) : musique dansante pendant que la roue tourne, puis fanfare (gagné) ou trombone (perdu).
+// Instruments de synthèse (aucun fichier son à télécharger).
+function instrumentsPapier(e, sortie) {
+  let note = (f, t, d, type, vol, vib) => {
+      let o = e.createOscillator(),
+        g = e.createGain();
+      (o.type = type), (o.frequency.value = f);
+      if (vib) {
+        let l = e.createOscillator(),
+          lg = e.createGain();
+        (l.frequency.value = 6), (lg.gain.value = vib), l.connect(lg).connect(o.frequency), l.start(t), l.stop(t + d + 0.05);
+      }
+      g.gain.setValueAtTime(1e-4, t), g.gain.exponentialRampToValueAtTime(vol, t + 0.012), g.gain.exponentialRampToValueAtTime(1e-4, t + d);
+      o.connect(g).connect(sortie), o.start(t), o.stop(t + d + 0.05);
+      return o;
+    },
+    kick = (t) => {
+      let o = e.createOscillator(),
+        g = e.createGain();
+      o.frequency.setValueAtTime(150, t), o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      g.gain.setValueAtTime(0.9, t), g.gain.exponentialRampToValueAtTime(1e-4, t + 0.18);
+      o.connect(g).connect(sortie), o.start(t), o.stop(t + 0.2);
+    },
+    charley = (t) => {
+      let b = e.createBuffer(1, Math.floor(e.sampleRate * 0.05), e.sampleRate),
+        d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      let s = e.createBufferSource(),
+        f = e.createBiquadFilter(),
+        g = e.createGain();
+      (s.buffer = b), (f.type = "highpass"), (f.frequency.value = 7000), g.gain.setValueAtTime(0.28, t);
+      s.connect(f).connect(g).connect(sortie), s.start(t);
+    };
+  return { note, kick, charley };
+}
+
+// Musique dansante en boucle pendant que la roue tourne ; renvoie la fonction qui l'arrête (fondu).
+function musiqueSuspense() {
+  let e = vi;
+  if (!e) return () => {};
+  try {
+    let sortie = e.createGain();
+    (sortie.gain.value = 0.5), sortie.connect(e.destination);
+    let { note, kick, charley } = instrumentsPapier(e, sortie),
+      croche = 60 / 126 / 2,
+      basses = [131, 110, 87, 98],
+      melodie = [
+        [523, 659, 784, 659, 880, 784, 659, 784],
+        [440, 523, 659, 523, 784, 659, 523, 659],
+        [440, 523, 698, 523, 880, 698, 523, 698],
+        [494, 587, 784, 587, 988, 880, 784, 587],
+      ],
+      pas = 0,
+      prochain = e.currentTime + 0.05,
+      minuterie = setInterval(() => {
+        // on prépare les notes 0,3 s à l'avance
+        for (; prochain < e.currentTime + 0.3; ) {
+          let m = Math.floor(pas / 8) % 4,
+            b = pas % 8;
+          b % 2 === 0 ? kick(prochain) : (charley(prochain), note(basses[m], prochain, croche * 0.9, "sawtooth", 0.18));
+          note(melodie[m][b], prochain, croche * 0.85, "square", 0.07), pas++, (prochain += croche);
+        }
+      }, 80);
+    return () => {
+      clearInterval(minuterie);
+      try {
+        let n = e.currentTime;
+        sortie.gain.setValueAtTime(sortie.gain.value, n), sortie.gain.linearRampToValueAtTime(1e-4, n + 0.25);
+        setTimeout(() => sortie.disconnect(), 800);
+      } catch {}
+    };
+  } catch {
+    return () => {};
+  }
+}
+
+// Petite fanfare « gagné » ou air triste « perdu » (trombone qui descend).
+function jinglePapier(g) {
+  let e = vi;
+  if (!e) return;
+  try {
+    let sortie = e.createGain();
+    (sortie.gain.value = 0.6), sortie.connect(e.destination);
+    let { note, kick } = instrumentsPapier(e, sortie),
+      t = e.currentTime + 0.05;
+    if (g) {
+      [523, 659, 784].forEach((f, i) => note(f, t + i * 0.12, 0.14, "square", 0.12)),
+        note(1047, t + 0.36, 0.22, "square", 0.13),
+        note(784, t + 0.6, 0.12, "square", 0.11),
+        [523, 659, 784, 1047].forEach((f) => note(f, t + 0.74, 1.1, "sawtooth", 0.06)),
+        note(1047, t + 0.74, 1.1, "square", 0.1, 8),
+        note(131, t + 0.74, 1, "triangle", 0.3),
+        kick(t + 0.74),
+        kick(t + 0.36);
+    } else
+      [392, 370, 349].forEach((f, i) => note(f, t + i * 0.42, 0.38, "sawtooth", 0.12)),
+        note(330, t + 1.26, 1.1, "sawtooth", 0.12, 7);
+  } catch {}
+}
+
+// Décor de Noël de la roue sans appli (v3.2a) : velours rouge, or, ticket d'or.
+var CSS_PAPIER = `
+.pap-fond{background:radial-gradient(circle at 50% 32%,#9B1B30 0%,#5E0E1C 50%,#24060C 100%)!important}
+.pap-fond .roue-in h2{font-size:58px}
+.pap-nom{font-size:24px;font-weight:800;color:#FFE9A8;letter-spacing:.5px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.ticket-or{position:relative;width:min(580px,88vw);padding:26px 46px;border-radius:14px;color:#4A2511;text-align:center;
+ background:linear-gradient(115deg,#B8860B 0%,#F6D47A 22%,#FFF6CF 38%,#E9B949 55%,#C9971C 72%,#FFE9A0 88%,#B8860B 100%);
+ box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);
+ -webkit-mask:radial-gradient(circle at 0 50%,transparent 22px,#000 23px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 22px,#000 23px) right/51% 100% no-repeat;
+ mask:radial-gradient(circle at 0 50%,transparent 22px,#000 23px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 22px,#000 23px) right/51% 100% no-repeat;
+ overflow:hidden}
+.ticket-ombre{filter:drop-shadow(0 18px 28px rgba(0,0,0,.55));animation:ticketArrive .9s cubic-bezier(.2,1.4,.4,1) both}
+.ticket-or:before{content:"";position:absolute;inset:10px 34px;border:2px dashed rgba(74,37,17,.45);border-radius:8px;pointer-events:none}
+.ticket-or:after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:ticketBrille 2.6s ease-in-out .9s infinite}
+@keyframes ticketArrive{0%{opacity:0;transform:scale(.3) rotate(-25deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+@keyframes ticketBrille{0%{left:-60%}55%,100%{left:130%}}
+.ticket-or .t-haut{font-size:15px;font-weight:900;letter-spacing:6px;text-transform:uppercase}
+.ticket-or .t-titre{font-family:'Sacramento',cursive;font-size:68px;line-height:1.1;margin:10px 0 4px;color:#7A1020}
+.ticket-or .t-bas{font-size:15px;font-weight:700;opacity:.85}
+.ticket-or .t-etoiles{font-size:18px;letter-spacing:10px;color:#7A1020}
+.pap-entete{width:100%;border-radius:22px;padding:58px 20px 22px;margin-bottom:16px;position:relative;overflow:hidden;text-align:center;color:#FFE9A8;
+ background:radial-gradient(circle at 50% 20%,#9B1B30 0%,#5E0E1C 60%,#3A0912 100%);box-shadow:0 10px 30px rgba(94,14,28,.35)}
+.pap-entete .guirl{position:absolute;max-height:60px}
+.pap-entete h1{font-family:'Sacramento',cursive;font-weight:400;font-size:56px;line-height:1.05;margin:0;
+ background:linear-gradient(100deg,#B8860B,#FFF3C4 40%,#E9B949 60%,#B8860B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pap-entete p{margin:8px 0 0;font-size:15px;color:#FFE9C8}
+.pap-carte{width:100%;background:#fff;border:2px solid #E9B949;border-radius:20px;padding:16px 18px 20px;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center}
+.pap-carte .btn.terra{background:linear-gradient(100deg,#9B1B30,#C8283F);border-color:#7A1020;color:#fff}
+.pap-fond .roue-res.g{color:#FFE08A}
+@media (max-width:560px){.ticket-or{padding:20px 30px}.ticket-or .t-titre{font-size:46px}.ticket-or .t-haut{font-size:12px;letter-spacing:4px}}
+`;
+
+// Le ticket d'or du gagnant.
+var TicketOr = ({ nom, tickets }) =>
+  React.default.createElement(
+    "div",
+    { className: "ticket-ombre" },
+    React.default.createElement(
+      "div",
+      { className: "ticket-or" },
+      React.default.createElement("div", { className: "t-haut" }, "★ Ticket gagnant ★"),
+      React.default.createElement("div", { className: "t-titre" }, nom),
+      React.default.createElement("div", { className: "t-etoiles" }, "✦ ✦ ✦"),
+      React.default.createElement(
+        "div",
+        { className: "t-bas" },
+        "Valable pour le tirage au sort de Noël · Épicerie Raddonnaise",
+        tickets > 1 ? " · " + tickets + " tickets en jeu" : "",
+      ),
+    ),
+  );
 
 // Écran « Roue sans appli » : saisie du nom, roue plein écran (stop au clic), résultat, liste des joueurs.
 function RoueSansAppli({ roue, papier, onClose }) {
@@ -188,6 +344,7 @@ function RoueSansAppli({ roue, papier, onClose }) {
     ang = (0, React.useRef)(0),
     anim = (0, React.useRef)(0),
     arrete = (0, React.useRef)(!1),
+    finMusique = (0, React.useRef)(null),
     cle = clePapier(prenom, nom),
     existant = cle ? papier.find((p) => p.cle === cle) : null,
     propositions =
@@ -196,7 +353,12 @@ function RoueSansAppli({ roue, papier, onClose }) {
         : [],
     liste = [...papier].sort((a, b) => ticketsPapier(b, roue) - ticketsPapier(a, roue) || (a.nom || "").localeCompare(b.nom || "", "fr")),
     pret = prenom.trim().length >= 1 && nom.trim().length >= 1 && ouvert;
-  (0, React.useEffect)(() => () => cancelAnimationFrame(anim.current), []);
+  (0, React.useEffect)(
+    () => () => {
+      cancelAnimationFrame(anim.current), finMusique.current?.();
+    },
+    [],
+  );
 
   // Enregistre un tour joué (et le ticket si gagné). Rien n'est écrit si la roue est fermée.
   let enregistrer = async (g) => {
@@ -242,16 +404,14 @@ function RoueSansAppli({ roue, papier, onClose }) {
     // La roue tourne à vitesse constante jusqu'au « stop ».
     lancer = () => {
       if (!pret) return;
-      Ek(), setErr(""), setGagne(null), (arrete.current = !1), setEtape("tourne");
+      Ek(), setErr(""), setGagne(null), (arrete.current = !1), setEtape("tourne"), finMusique.current?.(), (finMusique.current = musiqueSuspense());
       let v = 0.72,
         t0 = performance.now(),
         a0 = ang.current,
-        dernier = Math.floor((a0 + vb / 2) / vb),
         boucle = (now) => {
           if (arrete.current) return;
-          let a = a0 + (now - t0) * v,
-            s = Math.floor((a + vb / 2) / vb);
-          s !== dernier && ((dernier = s), gk(0.5)), (ang.current = a), setAngle(a), (anim.current = requestAnimationFrame(boucle));
+          let a = a0 + (now - t0) * v;
+          (ang.current = a), setAngle(a), (anim.current = requestAnimationFrame(boucle));
         };
       anim.current = requestAnimationFrame(boucle);
     },
@@ -265,20 +425,17 @@ function RoueSansAppli({ roue, papier, onClose }) {
         cible = (((360 - (part * vb + decal)) % 360) + 360) % 360,
         p = ang.current,
         m = ((p % 360) + 360) % 360,
-        w = p + 360 * 2 + ((cible - m + 360) % 360),
-        duree = (3 * (w - p)) / 0.72,
-        t0 = performance.now(),
-        dernier = Math.floor((p + vb / 2) / vb);
+        w = p + 360 * 3 + ((cible - m + 360) % 360),
+        duree = 6e3,
+        t0 = performance.now();
       setGagne(g), setEtape("ralentit"), enregistrer(g);
       let boucle = (now) => {
         let t = Math.min(1, (now - t0) / duree),
           e = 1 - Math.pow(1 - t, 3),
-          a = p + (w - p) * e,
-          s = Math.floor((a + vb / 2) / vb);
-        s !== dernier && ((dernier = s), gk(0.6 + 0.4 * (1 - t))),
-          (ang.current = a),
+          a = p + (w - p) * e;
+        (ang.current = a),
           setAngle(a),
-          t < 1 ? (anim.current = requestAnimationFrame(boucle)) : (Ak(g), setEtape("res"));
+          t < 1 ? (anim.current = requestAnimationFrame(boucle)) : (finMusique.current?.(), (finMusique.current = null), jinglePapier(g), setEtape("res"));
       };
       anim.current = requestAnimationFrame(boucle);
     },
@@ -307,19 +464,19 @@ function RoueSansAppli({ roue, papier, onClose }) {
   }, [etape]);
 
   // Roue la plus grande possible ; un peu plus petite au résultat pour que tout tienne à l'écran.
-  let taille = Math.max(220, Math.min(560, window.innerWidth - 40, window.innerHeight - (etape === "res" ? 430 : 300)));
+  let taille = Math.max(220, Math.min(560, window.innerWidth - 40, window.innerHeight - (etape === "res" ? 430 : 340)));
   if (etape !== "nom")
     return React.default.createElement(
       "div",
       {
-        className: "roue-fond",
+        className: "roue-fond pap-fond",
         role: "dialog",
         "aria-modal": "true",
         "aria-label": "Roue de Noël",
         onClick: etape === "tourne" ? stop : void 0,
         style: { cursor: etape === "tourne" ? "pointer" : "default" },
       },
-      React.default.createElement("style", null, iv),
+      React.default.createElement("style", null, iv + CSS_PAPIER),
       React.default.createElement(GuirlandePapier, { vite: etape === "tourne" || etape === "ralentit" }),
       React.default.createElement(EtoilesPapier, null),
       etape === "res" && gagne && React.default.createElement(vk, null),
@@ -327,8 +484,14 @@ function RoueSansAppli({ roue, papier, onClose }) {
         "div",
         { className: "roue-in", style: { maxWidth: 640 } },
         etape !== "res" && React.default.createElement("h2", null, "La roue de Noël"),
-        React.default.createElement("p", { style: { fontSize: 22, margin: 0 } }, joueur?.nom || prenom + " " + nom),
-        React.default.createElement(RouePapierSvg, { angle, taille, tourne: etape === "tourne" || etape === "ralentit" }),
+        !(etape === "res" && gagne) && React.default.createElement("div", { className: "pap-nom" }, joueur?.nom || prenom + " " + nom),
+        etape === "res" && gagne
+          ? React.default.createElement(
+              "div",
+              { style: { margin: "26px 0 18px" } },
+              React.default.createElement(TicketOr, { nom: joueur?.nom || prenom + " " + nom, tickets: joueur?.tickets || 1 }),
+            )
+          : React.default.createElement(RouePapierSvg, { angle, taille, tourne: etape === "tourne" || etape === "ralentit" }),
         etape === "tourne" &&
           React.default.createElement(
             "button",
@@ -336,7 +499,11 @@ function RoueSansAppli({ roue, papier, onClose }) {
             "✋ STOP !",
           ),
         etape === "tourne" &&
-          React.default.createElement("div", { className: "roue-cpt" }, "Dites « stop » : Marion clique (ou touche espace)."),
+          React.default.createElement(
+            "div",
+            { className: "roue-cpt", style: { fontSize: 20, color: "#FFF3C4" } },
+            "👉 Appuyez sur STOP pour arrêter la roue !",
+          ),
         etape === "ralentit" && React.default.createElement("div", { className: "roue-cpt", style: { fontSize: 20 } }, "La roue ralentit…"),
         etape === "res" &&
           React.default.createElement(
@@ -345,12 +512,12 @@ function RoueSansAppli({ roue, papier, onClose }) {
             React.default.createElement(
               "div",
               { className: "roue-res " + (gagne ? "g" : "p"), style: { fontSize: 38 } },
-              gagne ? "🎉 Gagné !" : "Perdu… pas cette fois",
+              gagne ? "Gagné !" : "Perdu… pas cette fois",
             ),
             React.default.createElement(
               "p",
               { style: { fontSize: 18 } },
-              gagne ? "Un ticket pour le tirage au sort de Noël !" : "Revenez vite : chaque passage avec tampon offre un nouveau tour.",
+              gagne ? "Votre ticket d'or participe au tirage au sort de Noël !" : "Revenez vite : chaque passage avec tampon offre un nouveau tour.",
             ),
             joueur &&
               React.default.createElement(
@@ -372,12 +539,17 @@ function RoueSansAppli({ roue, papier, onClose }) {
   return React.default.createElement(
     "div",
     { className: "cs-main" },
-    React.default.createElement("div", { className: "titre" }, "🎄 Roue de Noël sans appli"),
+    React.default.createElement("style", null, iv + CSS_PAPIER),
     React.default.createElement(
       "div",
-      { className: "sous" },
-      "Pour les clients à la carte papier : un tour par passage en caisse avec au moins un tampon.",
+      { className: "pap-entete" },
+      React.default.createElement(GuirlandePapier, null),
+      React.default.createElement("h1", null, "La roue de Noël"),
+      React.default.createElement("p", null, "Pour les clients à la carte papier : un tour par passage en caisse avec au moins un tampon."),
     ),
+    React.default.createElement(
+      "div",
+      { className: "pap-carte" },
     !ouvert &&
       React.default.createElement(
         "div",
@@ -435,6 +607,7 @@ function RoueSansAppli({ roue, papier, onClose }) {
       { className: "actions", style: { marginTop: 16 } },
       React.default.createElement("button", { className: "btn gh", onClick: onClose }, "Retour"),
       React.default.createElement("button", { className: "btn terra", disabled: !pret, onClick: lancer }, "🎡 Faire tourner la roue"),
+    ),
     ),
     liste.length > 0 &&
       React.default.createElement(

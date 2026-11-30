@@ -197,22 +197,6 @@ var IO = (t) => {
       },
     },
     {
-      id: "stnicolas",
-      nom: "Saint-Nicolas",
-      titre: "Bonne Saint-Nicolas !",
-      message: "Pains d'épices, mandarines et chocolats pour les enfants sages.",
-      top: "#8E2430",
-      accent: "#D4AF37",
-      soft: "#FBEFE4",
-      frise: FRISE("#D4AF37", "#8E2430"),
-      parts: [
-        ["etoile", ["#D4AF37", "#F4D774"]],
-        ["flocon", ["#FFFFFF"]],
-      ],
-      illu: "painepice",
-      dates: (t) => [Ye(t, 12, 1), Ye(t, 12, 6)],
-    },
-    {
       id: "noel",
       nom: "Noël",
       titre: "Joyeuses fêtes !",
@@ -223,7 +207,7 @@ var IO = (t) => {
       frise: "repeating-linear-gradient(45deg,#C62828 0 9px,#FFFFFF 9px 18px)",
       parts: [["flocon", ["#FFFFFF"]]],
       illu: "bonhomme",
-      dates: (t) => [Ye(t, 12, 7), Ye(t, 12, 25)],
+      dates: (t) => [Ye(t, 12, 1), Ye(t, 12, 25)],
     },
     {
       id: "nouvelan",

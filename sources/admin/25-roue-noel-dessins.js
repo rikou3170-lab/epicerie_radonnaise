@@ -205,8 +205,9 @@ function RoueSvg({ angle = 0, taille = 300, tourne }) {
           gradientUnits: "userSpaceOnUse",
           gradientTransform: "scale(100)",
         },
-        K.default.createElement("stop", { offset: ".25", stopColor: "#3E8E3A" }),
-        K.default.createElement("stop", { offset: "1", stopColor: "#1F6B2B" }),
+        K.default.createElement("stop", { offset: ".15", stopColor: "#FFF3C4" }),
+        K.default.createElement("stop", { offset: ".55", stopColor: "#F2C14E" }),
+        K.default.createElement("stop", { offset: "1", stopColor: "#B8860B" }),
       ),
       K.default.createElement(
         "radialGradient",
@@ -274,7 +275,7 @@ function RoueSvg({ angle = 0, taille = 300, tourne }) {
                 fontSize: 15,
                 letterSpacing: 1.5,
               },
-              fill: "#FFFFFF",
+              fill: m ? "#7A1020" : "#FFFFFF",
             },
             m ? "GAGNÉ" : "PERDU",
           ),
@@ -283,10 +284,8 @@ function RoueSvg({ angle = 0, taille = 300, tourne }) {
     ),
     K.default.createElement("circle", { r: "22", fill: "url(#ror)", stroke: "#FFF3C4", strokeWidth: "2" }),
     K.default.createElement(
-      "text",
-      { textAnchor: "middle", dominantBaseline: "central", fontSize: "24" },
-      "❄\uFE0F",
-    ),
+      "path",
+      { d: "M0 -13 L3.8 -4.2 L13.2 -4 L5.9 1.9 L8.2 11.2 L0 6 L-8.2 11.2 L-5.9 1.9 L-13.2 -4 L-3.8 -4.2 Z", fill: "#7A1020" }),
     K.default.createElement("path", {
       d: "M0 -100 L-11 -124 L11 -124 Z",
       fill: "url(#ror)",
@@ -321,7 +320,7 @@ function L9() {
               M = 1 - Math.pow(1 - T, 3),
               V = p + (w - p) * M,
               O = Math.floor((V + br / 2) / br);
-            O !== S && ((S = O), jS(0.6 + 0.4 * (1 - T))),
+            O !== S && (S = O),
               (n.current = V),
               e(V),
               T < 1 ? (r.current = requestAnimationFrame(_)) : o();

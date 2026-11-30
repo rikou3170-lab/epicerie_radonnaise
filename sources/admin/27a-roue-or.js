@@ -1,0 +1,156 @@
+/* ═══════════════════════════════════════════════════════════════════════
+ *  ROUE DE NOËL — habillage commun (v3.2a) : velours rouge et or, parts « gagné » dorées,
+ *  musique pendant que la roue tourne, fanfare / trombone au résultat, ticket d'or du gagnant.
+ *  (Même code que sur la caisse, sources/caisse/28a-roue-sans-appli.js.)
+ * ═══════════════════════════════════════════════════════════════════════ */
+
+// Instruments de synthèse (aucun fichier son à télécharger).
+function instrumentsPapier(e, sortie) {
+  let note = (f, t, d, type, vol, vib) => {
+      let o = e.createOscillator(),
+        g = e.createGain();
+      (o.type = type), (o.frequency.value = f);
+      if (vib) {
+        let l = e.createOscillator(),
+          lg = e.createGain();
+        (l.frequency.value = 6), (lg.gain.value = vib), l.connect(lg).connect(o.frequency), l.start(t), l.stop(t + d + 0.05);
+      }
+      g.gain.setValueAtTime(1e-4, t), g.gain.exponentialRampToValueAtTime(vol, t + 0.012), g.gain.exponentialRampToValueAtTime(1e-4, t + d);
+      o.connect(g).connect(sortie), o.start(t), o.stop(t + d + 0.05);
+      return o;
+    },
+    kick = (t) => {
+      let o = e.createOscillator(),
+        g = e.createGain();
+      o.frequency.setValueAtTime(150, t), o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      g.gain.setValueAtTime(0.9, t), g.gain.exponentialRampToValueAtTime(1e-4, t + 0.18);
+      o.connect(g).connect(sortie), o.start(t), o.stop(t + 0.2);
+    },
+    charley = (t) => {
+      let b = e.createBuffer(1, Math.floor(e.sampleRate * 0.05), e.sampleRate),
+        d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      let s = e.createBufferSource(),
+        f = e.createBiquadFilter(),
+        g = e.createGain();
+      (s.buffer = b), (f.type = "highpass"), (f.frequency.value = 7000), g.gain.setValueAtTime(0.28, t);
+      s.connect(f).connect(g).connect(sortie), s.start(t);
+    };
+  return { note, kick, charley };
+}
+
+// Musique dansante en boucle pendant que la roue tourne ; renvoie la fonction qui l'arrête (fondu).
+function musiqueSuspense() {
+  let e = Qi;
+  if (!e) return () => {};
+  try {
+    let sortie = e.createGain();
+    (sortie.gain.value = 0.5), sortie.connect(e.destination);
+    let { note, kick, charley } = instrumentsPapier(e, sortie),
+      croche = 60 / 126 / 2,
+      basses = [131, 110, 87, 98],
+      melodie = [
+        [523, 659, 784, 659, 880, 784, 659, 784],
+        [440, 523, 659, 523, 784, 659, 523, 659],
+        [440, 523, 698, 523, 880, 698, 523, 698],
+        [494, 587, 784, 587, 988, 880, 784, 587],
+      ],
+      pas = 0,
+      prochain = e.currentTime + 0.05,
+      minuterie = setInterval(() => {
+        // on prépare les notes 0,3 s à l'avance
+        for (; prochain < e.currentTime + 0.3; ) {
+          let m = Math.floor(pas / 8) % 4,
+            b = pas % 8;
+          b % 2 === 0 ? kick(prochain) : (charley(prochain), note(basses[m], prochain, croche * 0.9, "sawtooth", 0.18));
+          note(melodie[m][b], prochain, croche * 0.85, "square", 0.07), pas++, (prochain += croche);
+        }
+      }, 80);
+    return () => {
+      clearInterval(minuterie);
+      try {
+        let n = e.currentTime;
+        sortie.gain.setValueAtTime(sortie.gain.value, n), sortie.gain.linearRampToValueAtTime(1e-4, n + 0.25);
+        setTimeout(() => sortie.disconnect(), 800);
+      } catch {}
+    };
+  } catch {
+    return () => {};
+  }
+}
+
+// Petite fanfare « gagné » ou air triste « perdu » (trombone qui descend).
+function jinglePapier(g) {
+  let e = Qi;
+  if (!e) return;
+  try {
+    let sortie = e.createGain();
+    (sortie.gain.value = 0.6), sortie.connect(e.destination);
+    let { note, kick } = instrumentsPapier(e, sortie),
+      t = e.currentTime + 0.05;
+    if (g) {
+      [523, 659, 784].forEach((f, i) => note(f, t + i * 0.12, 0.14, "square", 0.12)),
+        note(1047, t + 0.36, 0.22, "square", 0.13),
+        note(784, t + 0.6, 0.12, "square", 0.11),
+        [523, 659, 784, 1047].forEach((f) => note(f, t + 0.74, 1.1, "sawtooth", 0.06)),
+        note(1047, t + 0.74, 1.1, "square", 0.1, 8),
+        note(131, t + 0.74, 1, "triangle", 0.3),
+        kick(t + 0.74),
+        kick(t + 0.36);
+    } else
+      [392, 370, 349].forEach((f, i) => note(f, t + i * 0.42, 0.38, "sawtooth", 0.12)),
+        note(330, t + 1.26, 1.1, "sawtooth", 0.12, 7);
+  } catch {}
+}
+
+var CSS_PAPIER = `
+.pap-fond{background:radial-gradient(circle at 50% 32%,#9B1B30 0%,#5E0E1C 50%,#24060C 100%)!important}
+.pap-fond .roue-in h2{font-size:58px}
+.pap-nom{font-size:24px;font-weight:800;color:#FFE9A8;letter-spacing:.5px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.ticket-or{position:relative;width:min(580px,88vw);padding:26px 46px;border-radius:14px;color:#4A2511;text-align:center;
+ background:linear-gradient(115deg,#B8860B 0%,#F6D47A 22%,#FFF6CF 38%,#E9B949 55%,#C9971C 72%,#FFE9A0 88%,#B8860B 100%);
+ box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);
+ -webkit-mask:radial-gradient(circle at 0 50%,transparent 22px,#000 23px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 22px,#000 23px) right/51% 100% no-repeat;
+ mask:radial-gradient(circle at 0 50%,transparent 22px,#000 23px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 22px,#000 23px) right/51% 100% no-repeat;
+ overflow:hidden}
+.ticket-ombre{filter:drop-shadow(0 18px 28px rgba(0,0,0,.55));animation:ticketArrive .9s cubic-bezier(.2,1.4,.4,1) both}
+.ticket-or:before{content:"";position:absolute;inset:10px 34px;border:2px dashed rgba(74,37,17,.45);border-radius:8px;pointer-events:none}
+.ticket-or:after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:ticketBrille 2.6s ease-in-out .9s infinite}
+@keyframes ticketArrive{0%{opacity:0;transform:scale(.3) rotate(-25deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+@keyframes ticketBrille{0%{left:-60%}55%,100%{left:130%}}
+.ticket-or .t-haut{font-size:15px;font-weight:900;letter-spacing:6px;text-transform:uppercase}
+.ticket-or .t-titre{font-family:'Sacramento',cursive;font-size:68px;line-height:1.1;margin:10px 0 4px;color:#7A1020}
+.ticket-or .t-bas{font-size:15px;font-weight:700;opacity:.85}
+.ticket-or .t-etoiles{font-size:18px;letter-spacing:10px;color:#7A1020}
+.pap-entete{width:100%;border-radius:22px;padding:58px 20px 22px;margin-bottom:16px;position:relative;overflow:hidden;text-align:center;color:#FFE9A8;
+ background:radial-gradient(circle at 50% 20%,#9B1B30 0%,#5E0E1C 60%,#3A0912 100%);box-shadow:0 10px 30px rgba(94,14,28,.35)}
+.pap-entete .guirl{position:absolute;max-height:60px}
+.pap-entete h1{font-family:'Sacramento',cursive;font-weight:400;font-size:56px;line-height:1.05;margin:0;
+ background:linear-gradient(100deg,#B8860B,#FFF3C4 40%,#E9B949 60%,#B8860B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pap-entete p{margin:8px 0 0;font-size:15px;color:#FFE9C8}
+.pap-carte{width:100%;background:#fff;border:2px solid #E9B949;border-radius:20px;padding:16px 18px 20px;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center}
+.pap-carte .btn.terra{background:linear-gradient(100deg,#9B1B30,#C8283F);border-color:#7A1020;color:#fff}
+.pap-fond .roue-res.g{color:#FFE08A}
+@media (max-width:560px){.ticket-or{padding:20px 30px}.ticket-or .t-titre{font-size:46px}.ticket-or .t-haut{font-size:12px;letter-spacing:4px}}
+`;
+
+// Le ticket d'or du gagnant.
+var TicketOr = ({ nom, tickets }) =>
+  K.default.createElement(
+    "div",
+    { className: "ticket-ombre" },
+    K.default.createElement(
+      "div",
+      { className: "ticket-or" },
+      K.default.createElement("div", { className: "t-haut" }, "★ Ticket gagnant ★"),
+      K.default.createElement("div", { className: "t-titre" }, nom),
+      K.default.createElement("div", { className: "t-etoiles" }, "✦ ✦ ✦"),
+      K.default.createElement(
+        "div",
+        { className: "t-bas" },
+        "Valable pour le tirage au sort de Noël · Épicerie Raddonnaise",
+        tickets > 1 ? " · " + tickets + " tickets en jeu" : "",
+      ),
+    ),
+  );
+

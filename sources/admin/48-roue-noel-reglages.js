@@ -229,6 +229,7 @@ function RoueAdmin({ d: t, set }) {
           premiere: !1,
           tours: [{ g: a === "g", t: 0 }],
           tickets: null,
+          nom: "Prénom Nom",
           onFini: () => u(null),
         })
       : a === "tirage"

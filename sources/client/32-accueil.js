@@ -480,7 +480,8 @@ function Accueil({
     React.default.createElement(
       "div",
       { className: "hero" },
-      React.default.createElement("img", { src: LOGO, alt: "" }),
+      // v3.2a : 10 appuis rapides sur la pomme = menu de test caché (pour Eric, aucune donnée enregistrée)
+      React.default.createElement("img", { src: LOGO, alt: "", onClick: appuiPommeTest }),
       React.default.createElement(
         "div",
         { className: "hero-t" },

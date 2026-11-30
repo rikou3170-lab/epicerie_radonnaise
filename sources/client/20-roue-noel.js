@@ -40,16 +40,20 @@ var UM = () =>
   );
 
 // La roue de Noël : introduction, lancement, rotation, résultat (gagné / perdu) et confettis.
-function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere }) {
+function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere, nom }) {
   let [s, l] = (0, W.useState)(0),
     [u, d] = (0, W.useState)(premiere ? "intro" : "pret"),
     [h, f] = VM(),
     m = tours[s],
+    finM = (0, W.useRef)(null),
+    _fin = (0, W.useEffect)(() => () => finM.current?.(), []),
     E = () => {
       MM(),
+        finM.current?.(),
+        (finM.current = musiqueSuspense()),
         d("tourne"),
         f(!!m?.g, () => {
-          LM(!!m?.g), d("res");
+          finM.current?.(), (finM.current = null), jinglePapier(!!m?.g), d("res");
         });
     },
     F = () => {
@@ -90,7 +94,8 @@ function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere }) {
         )
       : W.default.createElement(
           "div",
-          { className: "roue-fond", role: "dialog", "aria-modal": "true", "aria-label": "Roue de Noël" },
+          { className: "roue-fond pap-fond", role: "dialog", "aria-modal": "true", "aria-label": "Roue de Noël" },
+          W.default.createElement("style", null, CSS_PAPIER),
           W.default.createElement(BM, { vite: u === "tourne" }),
           W.default.createElement(UM, null),
           u === "res" && m?.g && W.default.createElement(jM, { key: s }),
@@ -147,7 +152,13 @@ function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere }) {
                           "Merci pour votre passage : un tour de roue pour vous !",
                         ),
                   ),
-                  W.default.createElement(RoueSvg, { angle: h, taille: 290, tourne: u === "tourne" }),
+                  u === "res" && m?.g
+                    ? W.default.createElement(
+                        "div",
+                        { style: { margin: "18px 0 10px" } },
+                        W.default.createElement(TicketOr, { nom: nom || "Joyeux Noël !", tickets: tickets ?? 1 }),
+                      )
+                    : W.default.createElement(RoueSvg, { angle: h, taille: 290, tourne: u === "tourne" }),
                   u === "pret" &&
                     W.default.createElement(
                       "button",
@@ -163,7 +174,7 @@ function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere }) {
                       W.default.createElement(
                         "div",
                         { className: "roue-res " + (m?.g ? "g" : "p") },
-                        m?.g ? "🎉 Gagné !" : "Perdu… pas cette fois",
+                        m?.g ? "Gagné !" : "Perdu… pas cette fois",
                       ),
                       W.default.createElement(
                         "p",

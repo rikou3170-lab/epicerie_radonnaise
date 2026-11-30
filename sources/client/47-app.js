@@ -3,8 +3,35 @@
  * ═══════════════════════════════════════════════════════════════════════ */
 
 // Appli client : données, carte, onglets, fenêtres et alertes.
+// v3.2a : menu de test caché — 10 appuis rapides sur la pomme de l'accueil. Démo seulement : rien n'est enregistré.
+var appuisPomme = [],
+  appuiPommeTest = () => {
+    let n = Date.now();
+    (appuisPomme = [...appuisPomme.filter((x) => n - x < 5e3), n]),
+      appuisPomme.length >= 10 && ((appuisPomme = []), window.dispatchEvent(new Event("epicerie-menu-test")));
+  };
+function MenuTest({ onRoue, onClose }) {
+  return React.default.createElement(
+    "div",
+    { className: "roue-fond pap-fond", role: "dialog", "aria-modal": "true", "aria-label": "Menu de test" },
+    React.default.createElement("style", null, CSS_PAPIER),
+    React.default.createElement(
+      "div",
+      { className: "roue-in" },
+      React.default.createElement("h2", null, "Menu de test"),
+      React.default.createElement("p", null, "Fonctions cachées pour essayer l'appli. Rien n'est enregistré, aucun ticket n'est donné."),
+      React.default.createElement("button", { className: "roue-b", onClick: onRoue }, "🎡 Tester la roue de Noël"),
+      React.default.createElement("button", { className: "roue-lien", onClick: onClose }, "Fermer"),
+    ),
+  );
+}
 function App() {
   let t = useShop(),
+    [menuTest, setMenuTest] = (0, React.useState)(""),
+    _menuTest = (0, React.useEffect)(() => {
+      let f = () => setMenuTest("menu");
+      return window.addEventListener("epicerie-menu-test", f), () => window.removeEventListener("epicerie-menu-test", f);
+    }, []),
     [e, n] = useMoi(),
     [r, i] = (0, React.useState)(!1),
     [o, s] = (0, React.useState)(!1),
@@ -587,6 +614,7 @@ function App() {
           key: u,
           tours: u === "x" ? [] : l.current,
           tickets: KI(e, t.roue),
+          nom: e?.nom || "",
           premiere: !XO(),
           onFini: async () => {
             d("");
@@ -605,6 +633,27 @@ function App() {
               await setDoc(doc2(db, "clients", e.ref), { roueNon: !0, roueAJouer: [] }, { merge: !0 });
             } catch {}
           },
+        }),
+      ),
+    menuTest === "menu" &&
+      React.default.createElement(MenuTest, {
+        onRoue: () => setMenuTest("roue" + Date.now()),
+        onClose: () => setMenuTest(""),
+      }),
+    menuTest.startsWith("roue") &&
+      React.default.createElement(
+        React.default.Fragment,
+        null,
+        React.default.createElement("style", null, JI),
+        React.default.createElement(RoueNoel, {
+          key: menuTest,
+          demo: !0,
+          premiere: !1,
+          // résultat tiré au hasard (une chance sur deux), comme une vraie partie
+          tours: [{ g: crypto.getRandomValues(new Uint32Array(1))[0] % 2 === 0, t: 0 }],
+          tickets: null,
+          nom: e?.nom || "",
+          onFini: () => setMenuTest(""),
         }),
       ),
     ds,
