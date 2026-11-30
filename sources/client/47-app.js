@@ -16,7 +16,7 @@ function MenuTest({ onRoue, onClose }) {
   return React.default.createElement(
     "div",
     { className: "roue-fond pap-fond", role: "dialog", "aria-modal": "true", "aria-label": "Menu de test" },
-    React.default.createElement("style", null, CSS_PAPIER),
+    React.default.createElement("style", null, JI + CSS_PAPIER),
     React.default.createElement(
       "div",
       { className: "roue-in" },
