@@ -180,7 +180,7 @@ function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere, nom }) {
                         "p",
                         null,
                         m?.g
-                          ? "Un ticket de plus pour le prochain tirage au sort de Noël !"
+                          ? "Vous avez gagné un ticket d'or ! Plus vous venez, plus vous avez de chances de gagner au tirage du 24 décembre."
                           : "Revenez vite : chaque passage avec tampon vous offre un nouveau tour.",
                       ),
                       A === 0 &&
@@ -188,8 +188,9 @@ function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere, nom }) {
                         K.default.createElement(
                           "div",
                           { className: "roue-cpt" },
-                          "Vos tickets pour le prochain tirage : ",
+                          "Vous avez maintenant ",
                           K.default.createElement("b", null, tickets),
+                          tickets > 1 ? " tickets d'or." : " ticket d'or.",
                         ),
                       K.default.createElement(
                         "button",

@@ -149,7 +149,7 @@ var TicketOr = ({ nom, tickets }) =>
         "div",
         { className: "t-bas" },
         "Valable pour le tirage au sort de Noël · Épicerie Raddonnaise",
-        tickets > 1 ? " · " + tickets + " tickets en jeu" : "",
+        tickets > 1 ? " · " + tickets + " tickets d'or" : "",
       ),
     ),
   );

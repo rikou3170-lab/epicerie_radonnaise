@@ -357,7 +357,7 @@ function ReglementRoue({ onClose }) {
       K.default.createElement(
         "li",
         null,
-        "Chaque « Gagné » donne un ticket pour le prochain tirage au sort. Plus vous avez de tickets, plus vous avez de chances. Après chaque tirage, les tickets repartent à zéro.",
+        "Chaque « Gagné » donne un ticket d'or pour le tirage au sort du 24 décembre. Tous vos tickets d'or comptent dans le tirage : chaque ticket est une chance de plus. Plus vous venez, plus vous gagnez de tickets d'or, et plus vous augmentez vos chances de gagner.",
       ),
       K.default.createElement(
         "li",
@@ -367,12 +367,12 @@ function ReglementRoue({ onClose }) {
       K.default.createElement(
         "li",
         null,
-        "Les tirages ont lieu à l'épicerie, aux dates choisies par l'épicerie, par un tirage au hasard effectué par l'application. Un même participant peut gagner plusieurs tirages.",
+        "Un seul tirage au sort a lieu, à l'épicerie, le 24 décembre, par un tirage au hasard effectué par l'application. Il y a un seul gagnant.",
       ),
       K.default.createElement(
         "li",
         null,
-        "Le gagnant est prévenu par e-mail et par notification. Son prénom est affiché dans l'application. Les lots sont une surprise et sont à retirer à l'épicerie, sans limite de date.",
+        "Le gagnant est prévenu par e-mail et par notification. Son prénom est affiché dans l'application. Le lot est une surprise et il est à retirer à l'épicerie, sans limite de date.",
       ),
       K.default.createElement(
         "li",

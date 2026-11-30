@@ -325,7 +325,7 @@ var TicketOr = ({ nom, tickets }) =>
         "div",
         { className: "t-bas" },
         "Valable pour le tirage au sort de Noël · Épicerie Raddonnaise",
-        tickets > 1 ? " · " + tickets + " tickets en jeu" : "",
+        tickets > 1 ? " · " + tickets + " tickets d'or" : "",
       ),
     ),
   );
@@ -517,14 +517,15 @@ function RoueSansAppli({ roue, papier, onClose }) {
             React.default.createElement(
               "p",
               { style: { fontSize: 18 } },
-              gagne ? "Votre ticket d'or participe au tirage au sort de Noël !" : "Revenez vite : chaque passage avec tampon offre un nouveau tour.",
+              gagne ? "Vous avez gagné un ticket d'or ! Plus vous venez, plus vous avez de chances de gagner au tirage du 24 décembre." : "Revenez vite : chaque passage avec tampon offre un nouveau tour.",
             ),
             joueur &&
               React.default.createElement(
                 "div",
                 { className: "roue-cpt", style: { fontSize: 18 } },
-                "Tickets pour le prochain tirage : ",
+                "Vous avez maintenant ",
                 React.default.createElement("b", null, joueur.tickets),
+                joueur.tickets > 1 ? " tickets d'or." : " ticket d'or.",
               ),
             err && React.default.createElement("div", { className: "err" }, err),
             React.default.createElement(
