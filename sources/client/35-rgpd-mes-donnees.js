@@ -419,7 +419,7 @@ function ParticipationRoue({ moi, d }) {
       React.default.createElement(
         "span",
         null,
-        moi.roueNon ? "Vous ne participez pas." : "Vous participez : un tour de roue à chaque tampon.",
+        moi.roueNon ? "Vous ne participez pas." : "Vous participez : un tour de roue à chaque passage en caisse avec tampon.",
       ),
     ),
     React.default.createElement(

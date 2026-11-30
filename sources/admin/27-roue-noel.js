@@ -105,7 +105,7 @@ function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere }) {
                   K.default.createElement(
                     "p",
                     null,
-                    K.default.createElement("b", null, "Chaque tampon en caisse vous offre un tour de roue."),
+                    K.default.createElement("b", null, "Chaque passage en caisse avec au moins un tampon vous offre un tour de roue."),
                     " Une part « Gagné » ? Vous recevez un ticket pour le tirage au sort de Noël. Plus vous gagnez, plus vous avez de chances !",
                   ),
                   K.default.createElement(RoueSvg, { angle: h, taille: 250 }),
@@ -170,7 +170,7 @@ function RoueNoel({ tours, tickets, onFini, onRefus, demo, premiere }) {
                         null,
                         m?.g
                           ? "Un ticket de plus pour le prochain tirage au sort de Noël !"
-                          : "Revenez vite : chaque tampon vous offre un nouveau tour.",
+                          : "Revenez vite : chaque passage avec tampon vous offre un nouveau tour.",
                       ),
                       A === 0 &&
                         tickets != null &&

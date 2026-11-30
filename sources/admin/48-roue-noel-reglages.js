@@ -28,7 +28,7 @@ function RoueAdmin({ d: t, set }) {
     React.default.createElement(
       "div",
       { className: "sub" },
-      "Chaque tampon en caisse offre un tour de roue au client (une chance sur deux). Chaque « Gagné » = 1 ticket pour le prochain tirage au sort. Le tirage se lance depuis la caisse, sur l'iPad.",
+      "Chaque passage en caisse qui donne au moins un tampon offre un tour de roue au client (un seul par passage, une chance sur deux). Chaque « Gagné » = 1 ticket pour le prochain tirage au sort. Le tirage se lance depuis la caisse, sur l'iPad.",
     ),
     React.default.createElement(
       "div",
@@ -44,7 +44,7 @@ function RoueAdmin({ d: t, set }) {
             "span",
             { className: "de", style: { display: "block", fontWeight: 400 } },
             p
-              ? "✓ La roue tourne en ce moment à chaque tampon."
+              ? "✓ La roue tourne en ce moment à chaque passage avec tampon."
               : n.active
                 ? "Active, mais en dehors des dates choisies."
                 : "Désactivée : aucun tour de roue en caisse.",

@@ -332,7 +332,7 @@ function ReglementRoue({ onClose }) {
       W.default.createElement(
         "li",
         null,
-        "Chaque tampon reçu en caisse donne droit à un tour de roue. Le résultat est tiré au hasard au moment du tampon, avec une chance sur deux de gagner : 4 parts « Gagné » et 4 parts « Perdu ».",
+        "Chaque passage en caisse qui donne au moins un tampon donne droit à un tour de roue (un seul tour par passage, quel que soit le nombre de tampons). Le résultat est tiré au hasard au moment du passage, avec une chance sur deux de gagner : 4 parts « Gagné » et 4 parts « Perdu ».",
       ),
       W.default.createElement(
         "li",
