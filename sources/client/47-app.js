@@ -492,7 +492,7 @@ function App() {
       "header",
       { className: "top" },
       React.default.createElement("img", { src: LOGO, alt: "", onPointerUp: appuiPommeTest, style: STYLE_POMME_TEST, draggable: !1 }),
-      xe?.magie && React.default.createElement(SvgBonnet, { taille: 30, style: { left: 30, top: 1 } }),
+      xe?.magie && React.default.createElement(SvgBonnet, { taille: 40, style: { left: 14, top: -5, transform: "rotate(-12deg)" } }),
       Qe === "halloween" &&
         React.default.createElement(SvgChapeauSorciere, { taille: 30, style: { left: 28, top: 0 } }),
       Qe === "octobrerose" && React.default.createElement(pI, { style: { left: 44, top: 28 } }),
