@@ -732,7 +732,7 @@ function NO(t, e) {
 }
 
 // Fête quand le client reçoit un tampon ou un cadeau.
-function PopupFete({ fete, f: e, onFin }) {
+function PopupFete({ fete, f: e, onFin, amb }) {
   let r = MENTION_EXCLUSIONS(e),
     { avant: i, apres: o } = fete,
     s = !fete.cadeau && r.palier && i < r.palier && o === r.palier,
@@ -879,7 +879,7 @@ function PopupFete({ fete, f: e, onFin }) {
                 ? React.default.createElement(
                     "b",
                     { style: f ? { animationDelay: 0.35 + (h - i) * 0.25 + "s" } : void 0 },
-                    "🍏",
+                    iconeTampon(amb),
                   )
                 : m
                   ? "🎁"

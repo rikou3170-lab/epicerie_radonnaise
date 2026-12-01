@@ -226,6 +226,17 @@ function useVisible(t, e, n) {
 }
 
 // Grille des tampons de la carte.
+// Tampon déguisé selon le thème du moment (v3.2 Rev 9 : flocon pour Noël).
+var iconeTampon = (amb) =>
+  amb === "halloween"
+    ? "🎃"
+    : amb === "octobrerose"
+      ? "🎀"
+      : amb === "noel"
+        ? "❄\uFE0F"
+        : nn[amb]
+          ? nn[amb].tampon
+          : "🍏";
 function GrilleTampons({ f: t, moi, amb }) {
   let r = MENTION_EXCLUSIONS(t),
     i = moi ? Math.min(moi.tampons || 0, r.nb) : 0,
@@ -254,7 +265,7 @@ function GrilleTampons({ f: t, moi, amb }) {
             ? React.default.createElement(
                 "span",
                 null,
-                amb === "halloween" ? "🎃" : amb === "octobrerose" ? "🎀" : nn[amb] ? nn[amb].tampon : "🍏",
+                iconeTampon(amb),
               )
             : m
               ? React.default.createElement(
