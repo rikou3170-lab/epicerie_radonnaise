@@ -10,9 +10,9 @@ var e2=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 .guirlande{position:sticky;top:62px;z-index:59;height:22px;margin-bottom:-14px;pointer-events:none}
 .guirlande.apercu{position:relative;top:0;margin-bottom:-12px}
 .gl-fil{position:absolute;left:0;top:0;width:100%;height:20px}
-.guirlande span{position:absolute;top:9px;width:8px;height:11px;margin-left:-4px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:ampoule 1.6s ease-in-out infinite alternate}
+.guirlande span{position:absolute;top:9px;width:8px;height:11px;margin-left:-4px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 10px 4px var(--c);animation:ampoule .9s steps(1,end) infinite}
 .guirlande span::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;border-radius:1px;background:#3E4A3E}
-@keyframes ampoule{0%{opacity:1;filter:brightness(1.15)}100%{opacity:.35;box-shadow:0 0 1px 0 var(--c)}}
+@keyframes ampoule{0%{opacity:1;filter:brightness(1.35);box-shadow:0 0 12px 5px var(--c)}50%{opacity:.18;filter:none;box-shadow:0 0 0 0 var(--c)}}
 .magie .top::after,.magie .at-top::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:12px;background:${e2} repeat-x;background-size:60px 12px;filter:drop-shadow(0 2px 1.5px rgba(70,100,140,.35));pointer-events:none;z-index:1}
 .bonnet{position:absolute;pointer-events:none;z-index:2;transform:rotate(-18deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .magie :is(.card,.hero,.jour,.mini,.suivi,.recap,.cal)::before,.magie .at-faux::before{content:"";position:absolute;left:0;right:0;top:-1px;height:11px;background:${e2} repeat-x;background-size:54px 11px;filter:drop-shadow(0 1.5px 1.2px rgba(80,115,160,.7)) drop-shadow(0 0 1px rgba(80,115,160,.4));pointer-events:none;z-index:3}

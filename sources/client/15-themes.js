@@ -1451,7 +1451,8 @@ function GuirlandeNoel({ n: t = 15, apercu }) {
         style: {
           left: ((r + 0.5) * 100) / t + "%",
           "--c": NI[r % NI.length],
-          animationDelay: (r % 3) * 0.5 + qi(r, 9) * 0.4 + "s",
+          // v3.2 Rev 8 : clignotement franc, en chenillard (1 ampoule sur 3 décalée)
+          animationDelay: (r % 3) * 0.3 + "s",
         },
       }),
     ),
