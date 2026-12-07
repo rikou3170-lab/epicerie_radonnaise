@@ -39,8 +39,8 @@
 <style>
 html.ouv{background:#0D2721}
 #ouverture{position:fixed;inset:0;z-index:2147482000;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;
-  background:linear-gradient(#0D2721 0%,#1C433B 45%,#3F7A5C 72%,#E8C77A 100%);transition:opacity .6s ease,transform .6s ease}
-#ouverture.fin{opacity:0;transform:scale(1.04)}
+  background:linear-gradient(#0D2721 0%,#1C433B 45%,#3F7A5C 72%,#E8C77A 100%);transition:opacity .9s ease}
+#ouverture.fin{opacity:0}   /* v3.2 Rev 14 : simple fondu (sans zoom) pour enchaîner avec l'écran d'accueil */
 #ouverture .ov-soleil{position:absolute;left:50%;bottom:-48vw;width:120vw;height:120vw;margin-left:-60vw;border-radius:50%;
   background:radial-gradient(circle,rgba(255,236,170,.85) 0%,rgba(246,212,122,.45) 24%,rgba(246,212,122,0) 58%);transform:translateY(30%);opacity:0;animation:ovLeve 3s ease .1s forwards}
 #ouverture .ov-colline{position:absolute;left:-10%;right:-10%;bottom:0;transform:translateY(100%)}
@@ -212,7 +212,7 @@ html.ouv{background:#0D2721}
       if (fini || !pret || (!touche && Date.now() - t0 < min)) return;
       fini = true; o.classList.add("fin"); o.style.pointerEvents = "none";
       window.__ouvFinie = true; dispatchEvent(new Event("ouverture-fin"));   // l'écran du thème démarre pendant que l'ouverture s'efface
-      setTimeout(function () { o.remove(); document.documentElement.classList.remove("ouv"); }, 750);
+      setTimeout(function () { o.remove(); document.documentElement.classList.remove("ouv"); }, 1000);
     }
     window.__appPret = function () { pret = true; essayer(); };
     o.addEventListener("click", function () { touche = true; essayer(); });
@@ -237,6 +237,6 @@ html.ouv{background:#0D2721}
       setTimeout(secours, 7000);
     })();
   </script>
-  <script type="module" src="client.js?v=3.2r13" onerror="window.__secours && window.__secours()"></script>
+  <script type="module" src="client.js?v=3.2r14" onerror="window.__secours && window.__secours()"></script>
 </body>
 </html>

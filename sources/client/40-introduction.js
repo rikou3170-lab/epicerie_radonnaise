@@ -71,6 +71,8 @@ function Intro({ moi, prenom, onEnd, onSortie, theme, tampons, actif = !0 }) {
     u = !!l,
     d = mouvementReduit() ? 900 : u ? 3e3 : 4200,
     [out, setOut] = (0, React.useState)(!1),
+    // v3.2 Rev 14 : affiché juste après l'ouverture animée → la pomme reste en place (enchaînement sans coupure)
+    [suite] = (0, React.useState)(() => !!document.getElementById("ouverture")),
     m = (0, React.useRef)(!1),
     E = () => {
       m.current || ((m.current = !0), setOut(!0), onSortie?.(), setTimeout(onEnd, 550));
@@ -84,7 +86,7 @@ function Intro({ moi, prenom, onEnd, onSortie, theme, tampons, actif = !0 }) {
   return React.default.createElement(
     "div",
     {
-      className: "intro" + (out ? " out" : ""),
+      className: "intro" + (out ? " out" : "") + (suite ? " suite" : ""),
       onClick: E,
       role: "presentation",
       style: theme ? { background: MI(theme) } : void 0,

@@ -722,6 +722,9 @@ var Ic2 = {
   background:radial-gradient(120% 75% at 50% 45%,#31544C 0%,#27423D 55%,#1D352F 100%);
   transition:opacity .55s ease,transform .6s cubic-bezier(.7,0,.3,1)}
 .intro.out{opacity:0;transform:scale(1.04)}
+.intro.suite .logo{width:min(66vw,280px);animation:fonduDoux .6s ease both}
+.intro.suite .halo{animation:fonduDoux 1.2s ease both}
+@keyframes fonduDoux{0%{opacity:0}100%{opacity:1}}
 .intro .halo{position:absolute;width:min(92vw,440px);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,rgba(169,199,90,.26) 0%,rgba(169,199,90,0) 64%);animation:halo 2.2s ease-out both}
 .intro .logo{position:relative;width:min(70vw,300px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));
