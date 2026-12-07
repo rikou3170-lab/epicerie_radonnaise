@@ -20,14 +20,14 @@ var F2=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 .magie :is(.hero,.jour,.mini,.suivi,.recap,.cal){position:relative}
 .magie .rc .ic::before{content:"";position:absolute;left:-1px;right:-1px;top:-4px;height:9px;background:${F2} repeat-x;background-size:30px 9px;border-radius:17px 17px 0 0;filter:drop-shadow(0 1px 1px rgba(80,115,160,.7));pointer-events:none}
 .magie .tab.on .pastille{box-shadow:0 0 0 2px #fff,0 0 12px rgba(244,215,116,.9)}
-.traineau{position:fixed;top:96px;left:0;z-index:57;pointer-events:none;transform:translateX(-170px);animation:vol 4.5s ease-in-out .6s 1 both}
+.traineau{position:fixed;top:96px;left:0;z-index:57;pointer-events:none;transform:translateX(-220px);animation:vol 4.5s ease-in-out .6s 1 both}
 .traineau.boucle{animation:volBoucle 32s linear 4s infinite}
 .traineau.apercu{position:absolute;top:22%;animation:volApercu 4.5s ease-in-out .3s 1 both}
 .traineau svg{display:block;filter:drop-shadow(0 0 6px rgba(244,215,116,.85))}
-.traineau .poussiere{position:absolute;right:100%;top:22px;width:120px;height:3px;background:linear-gradient(90deg,transparent,rgba(244,215,116,.8));border-radius:3px;filter:blur(1px)}
-@keyframes vol{0%{transform:translate(-170px,30px) rotate(-6deg)}100%{transform:translate(calc(100vw + 20px),-30px) rotate(-6deg)}}
-@keyframes volApercu{0%{transform:translate(-170px,30px) rotate(-6deg)}100%{transform:translate(330px,-30px) rotate(-6deg)}}
-@keyframes volBoucle{0%{transform:translate(-170px,40px) rotate(-5deg)}14%{transform:translate(calc(100vw + 20px),-20px) rotate(-5deg)}100%{transform:translate(calc(100vw + 20px),-20px) rotate(-5deg)}}
+.traineau .poussiere{position:absolute;right:100%;top:36px;width:120px;height:3px;background:linear-gradient(90deg,transparent,rgba(244,215,116,.8));border-radius:3px;filter:blur(1px)}
+@keyframes vol{0%{transform:translate(-220px,30px) rotate(-6deg)}100%{transform:translate(calc(100vw + 20px),-30px) rotate(-6deg)}}
+@keyframes volApercu{0%{transform:translate(-220px,30px) rotate(-6deg)}100%{transform:translate(330px,-30px) rotate(-6deg)}}
+@keyframes volBoucle{0%{transform:translate(-220px,40px) rotate(-5deg)}14%{transform:translate(calc(100vw + 20px),-20px) rotate(-5deg)}100%{transform:translate(calc(100vw + 20px),-20px) rotate(-5deg)}}
 .decor-magie{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .etoiles-ciel{position:absolute;inset:0 0 35% 0;background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/38px 38px,radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px) 19px 13px/46px 46px;animation:scintille 3s ease-in-out infinite alternate;opacity:.8}
 @keyframes scintille{from{opacity:.45}to{opacity:.95}}

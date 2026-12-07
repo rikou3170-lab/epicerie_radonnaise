@@ -1492,70 +1492,18 @@ var SvgBonnet = ({ taille = 30, style }) =>
   );
 
 // Traîneau du Père Noël qui traverse le ciel.
+// v3.2 Rev 12 : traîneau redessiné (Père Noël, hotte de cadeaux, deux rennes en plein bond, rênes dorées).
+var DESSIN_TRAINEAU = "<defs> <linearGradient id=\"tn-or\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFF1B8\"/><stop offset=\".5\" stop-color=\"#F2C75C\"/><stop offset=\"1\" stop-color=\"#C9921E\"/></linearGradient> <linearGradient id=\"tn-rouge\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E5394B\"/><stop offset=\"1\" stop-color=\"#9E1428\"/></linearGradient> <linearGradient id=\"tn-renne\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B07A47\"/><stop offset=\"1\" stop-color=\"#7A4E2A\"/></linearGradient> <g id=\"tn-r\"> <path d=\"M2 22c3-5 10-7 17-6 4 .5 7-1 9-4l3-5 3 1-1 5c1 2 0 4-1 5-2 3-2 6-1 8l-3 1c-1-2-2-3-4-3-4 1-9 1-13 0l-5 6c-1 1-2 1-3 0l3-6c-3-1-5-1-4-2z\" fill=\"url(#tn-renne)\"/> <path d=\"M27 24l6 4 4-1M26 25l3 6 4 1M9 24l-6 5-3-1M11 24l-2 7-3 1\" stroke=\"#6B4224\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <path d=\"M31 8c2-2 5-2 7 0l3 3c1 1 0 2-1 2l-4-1-3 1z\" fill=\"url(#tn-renne)\"/> <circle cx=\"34.5\" cy=\"8.6\" r=\".7\" fill=\"#2B1A0E\"/> <path d=\"M33 6l-1-5M32 3l-2-1M33 6l3-4M35 3l2-2\" stroke=\"#E9D2A0\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"3\" cy=\"21\" r=\"1.6\" fill=\"#FFF6E6\"/> <path d=\"M27 13c-2 3-2 6-1 8\" stroke=\"#C8283F\" stroke-width=\"2\" fill=\"none\"/> <circle cx=\"26.5\" cy=\"17\" r=\"1.1\" fill=\"url(#tn-or)\"/> </g> </defs> <g fill=\"#FFE08A\"> <circle cx=\"4\" cy=\"44\" r=\"1\"/><circle cx=\"12\" cy=\"40\" r=\"1.4\"/><circle cx=\"20\" cy=\"46\" r=\".9\"/><circle cx=\"28\" cy=\"41\" r=\"1.2\"/> <path d=\"M16 34l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z\"/> </g> <path d=\"M88 36C110 30 130 26 150 22M88 36C115 34 150 32 186 22\" stroke=\"url(#tn-or)\" stroke-width=\".9\" fill=\"none\"/> <use href=\"#tn-r\" x=\"138\" y=\"10\"/> <use href=\"#tn-r\" x=\"176\" y=\"2\"/> <circle cx=\"217.5\" cy=\"12\" r=\"1.6\" fill=\"#FF3B3B\"/> <path d=\"M40 24c-2-10 4-16 12-16s12 6 10 16z\" fill=\"#7A1C1C\"/> <rect x=\"45\" y=\"6\" width=\"9\" height=\"8\" rx=\"1.5\" fill=\"#4CAF50\"/><rect x=\"48.8\" y=\"6\" width=\"1.6\" height=\"8\" fill=\"#F2C75C\"/> <rect x=\"54\" y=\"2\" width=\"8\" height=\"9\" rx=\"1.5\" fill=\"#1E88E5\"/><rect x=\"57.2\" y=\"2\" width=\"1.5\" height=\"9\" fill=\"#FFF\"/> <path d=\"M66 28c0-9 4-14 10-14s9 5 9 14z\" fill=\"url(#tn-rouge)\"/> <path d=\"M75 22l11 8\" stroke=\"#9E1428\" stroke-width=\"3.4\" stroke-linecap=\"round\"/> <circle cx=\"86.5\" cy=\"30.5\" r=\"2\" fill=\"#2B2B2B\"/> <circle cx=\"76\" cy=\"11\" r=\"4.6\" fill=\"#F6C7A1\"/> <path d=\"M71.5 12c0 6 3 9 5 9s5-3 5-9c-1 2-3 3-5 3s-4-1-5-3z\" fill=\"#FFFFFF\"/> <path d=\"M71 9c0-5 3-8 7-8 3 0 6 3 8 7l-3 1c-1-2-2-3-3-3-1 2-4 3-9 3z\" fill=\"url(#tn-rouge)\"/> <rect x=\"70.5\" y=\"8\" width=\"11\" height=\"2.6\" rx=\"1.3\" fill=\"#FFF\"/> <circle cx=\"87\" cy=\"9\" r=\"1.8\" fill=\"#FFF\"/> <path d=\"M38 22h52c4 0 6 3 6 6v2c0 5-4 9-10 9H52c-8 0-14-6-14-12z\" fill=\"url(#tn-rouge)\"/> <path d=\"M38 22h52c4 0 6 3 6 6\" stroke=\"url(#tn-or)\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M44 30c6 4 16 4 26 0\" stroke=\"url(#tn-or)\" stroke-width=\"1.1\" fill=\"none\"/> <path d=\"M36 26c-4-4-2-9 2-8\" stroke=\"url(#tn-or)\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M48 39v5M82 39v5M38 46h60c6 0 9-3 9-7 0-3-3-4-4-2\" stroke=\"url(#tn-or)\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>";
 function Traineau({ boucle, apercu }) {
   return D.default.createElement(
     "div",
     { className: "traineau" + (boucle ? " boucle" : "") + (apercu ? " apercu" : ""), "aria-hidden": "true" },
-    D.default.createElement(
-      "svg",
-      { viewBox: "0 0 150 46", width: "150", height: "46" },
-      D.default.createElement(
-        "g",
-        { fill: "#F4D774" },
-        [
-          [64, 0],
-          [98, 0],
-        ].map(([n], r) =>
-          D.default.createElement(
-            "g",
-            { key: r, transform: `translate(${n} 6)` },
-            D.default.createElement("path", {
-              d: "M4 18c4-4 14-5 20-3l4-5 3 1-2 6c1 2 0 4-2 5l2 8-2 .6-3-7-10 1-2 7-2-.4 1-7c-4 0-7-2-7-6z",
-            }),
-            D.default.createElement("path", {
-              d: "M27 10l-2-6M27 10l4-5M25 5l-3-2M30 6l3-3",
-              stroke: "#F4D774",
-              strokeWidth: "1.3",
-              fill: "none",
-              strokeLinecap: "round",
-            }),
-          ),
-        ),
-        D.default.createElement("path", { d: "M46 22h20M90 22h10", stroke: "#F4D774", strokeWidth: "1" }),
-        D.default.createElement(
-          "g",
-          { transform: "translate(-80 0)" },
-          D.default.createElement("path", { d: "M88 14h30c6 0 8 4 8 9 0 4-3 7-7 7H92c-3 0-5-2-5-5z" }),
-          D.default.createElement("path", {
-            d: "M84 34h40c4 0 6-2 7-5",
-            stroke: "#F4D774",
-            strokeWidth: "2",
-            fill: "none",
-            strokeLinecap: "round",
-          }),
-          D.default.createElement("circle", { cx: "108", cy: "8", r: "4.5" }),
-          D.default.createElement("path", { d: "M102 14c0-5 3-7 6-7s6 2 6 7z" }),
-          D.default.createElement("path", { d: "M104 4l4-4 5 3z", fill: "#FF6B6B" }),
-          D.default.createElement("circle", { cx: "113.5", cy: "3", r: "1.6", fill: "#fff" }),
-          D.default.createElement("rect", {
-            x: "90",
-            y: "6",
-            width: "9",
-            height: "9",
-            rx: "2",
-            fill: "#81C784",
-          }),
-          D.default.createElement("rect", { x: "93.6", y: "6", width: "1.8", height: "9", fill: "#FF6B6B" }),
-        ),
-        D.default.createElement("circle", {
-          cx: "0",
-          cy: "17",
-          r: "2.2",
-          fill: "#FF5252",
-          transform: "translate(130 6)",
-        }),
-      ),
-    ),
+    D.default.createElement("svg", {
+      viewBox: "0 0 220 64",
+      width: "200",
+      height: "58",
+      dangerouslySetInnerHTML: { __html: DESSIN_TRAINEAU },
+    }),
     D.default.createElement("span", { className: "poussiere" }),
   );
 }
