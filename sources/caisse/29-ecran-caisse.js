@@ -20,7 +20,7 @@ function HistoriqueCaisse({ id }) {
         tk = h.montant != null ? " · ticket " + eurosCaisse(h.montant) : "";
       return (
         {
-          tampon: ["🍏", "+" + p + " tampon" + pl(p) + tk + (h.attente ? " (+" + h.attente + " en attente)" : "")],
+          tampon: [iconeTamponCaisse(), "+" + p + " tampon" + pl(p) + tk + (h.attente ? " (+" + h.attente + " en attente)" : "")],
           achat: ["🧾", "Pas de tampon" + tk],
           reprise: ["📇", "Reprise carte papier : +" + p + " tampon" + pl(p) + (h.attente ? " (+" + h.attente + " en attente)" : "")],
           recompense1: ["🎁", "Petit cadeau pris"],

@@ -2,6 +2,10 @@
  *  FICHE CLIENT — consultation et modification des coordonnées.
  * ═══════════════════════════════════════════════════════════════════════ */
 
+// v3.2 Rev 13 : thème du moment (mis à jour par MagieCaisse) — flocons à la place des pommes pendant Noël
+var THEME_CAISSE = null,
+  iconeTamponCaisse = () => (THEME_CAISSE === "noel" ? "❄\uFE0F" : "🍏");
+
 // Prévient Marion par e-mail d'un nouveau message de client (le script relit la conversation)
 var sv = ({ n: t, nb, palier }) =>
     React.default.createElement(
@@ -11,7 +15,7 @@ var sv = ({ n: t, nb, palier }) =>
         React.default.createElement(
           "i",
           { key: i, className: i < t ? "on" : "" },
-          i < t ? "🍏" : i === nb - 1 || (palier && i === palier - 1) ? "🎁" : "",
+          i < t ? iconeTamponCaisse() : i === nb - 1 || (palier && i === palier - 1) ? "🎁" : "",
         ),
       ),
     ),

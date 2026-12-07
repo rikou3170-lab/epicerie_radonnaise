@@ -20,6 +20,7 @@ function MagieCaisse() {
     [],
   );
   let i = (0, React.useMemo)(() => KC(n), [n]);
+  THEME_CAISSE = i?.id || null;
   return React.default.createElement(
     "div",
     {
