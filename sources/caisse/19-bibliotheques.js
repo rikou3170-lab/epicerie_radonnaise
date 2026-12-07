@@ -27,7 +27,7 @@ var TE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 .traineau .poussiere{position:absolute;right:100%;top:22px;width:120px;height:3px;background:linear-gradient(90deg,transparent,rgba(244,215,116,.8));border-radius:3px;filter:blur(1px)}
 @keyframes vol{0%{transform:translate(-170px,30px) rotate(-6deg)}100%{transform:translate(calc(100vw + 20px),-30px) rotate(-6deg)}}
 @keyframes volApercu{0%{transform:translate(-170px,30px) rotate(-6deg)}100%{transform:translate(330px,-30px) rotate(-6deg)}}
-@keyframes volBoucle{0%{transform:translate(-170px,40px) rotate(-5deg)}14%{transform:translate(calc(min(100vw,440px) + 20px),-20px) rotate(-5deg)}100%{transform:translate(calc(min(100vw,440px) + 20px),-20px) rotate(-5deg)}}
+@keyframes volBoucle{0%{transform:translate(-170px,40px) rotate(-5deg)}14%{transform:translate(calc(100vw + 20px),-20px) rotate(-5deg)}100%{transform:translate(calc(100vw + 20px),-20px) rotate(-5deg)}}
 .decor-magie{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .etoiles-ciel{position:absolute;inset:0 0 35% 0;background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/38px 38px,radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px) 19px 13px/46px 46px;animation:scintille 3s ease-in-out infinite alternate;opacity:.8}
 @keyframes scintille{from{opacity:.45}to{opacity:.95}}

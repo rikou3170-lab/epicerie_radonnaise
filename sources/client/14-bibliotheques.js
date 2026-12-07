@@ -27,7 +27,7 @@ var Ry=t=>nn[t]?.village.ciel,TI=Object.entries(nn).map(([t,e])=>`
 .amb2-ane{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:0;z-index:57;pointer-events:none;transform:translateX(-130px);animation:ane 34s linear 3s infinite}
 .amb2-ane svg{animation:aneTrot .5s ease-in-out infinite alternate}
 .amb2-ane.apercu{position:absolute;bottom:20%;animation:aneIntro 9s linear .6s infinite}
-@keyframes ane{0%{transform:translateX(-130px)}24%,100%{transform:translateX(calc(min(100vw,440px) + 20px))}}
+@keyframes ane{0%{transform:translateX(-130px)}24%,100%{transform:translateX(calc(100vw + 20px))}}
 @keyframes aneIntro{0%{transform:translateX(-130px)}100%{transform:translateX(460px)}}
 @keyframes aneTrot{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .amb2-feuilles{position:fixed;inset:0;z-index:57;pointer-events:none;overflow:hidden;max-width:440px;margin:0 auto}

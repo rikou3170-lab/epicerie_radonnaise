@@ -20,7 +20,7 @@ var fO=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 @keyframes aile{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
 @keyframes batte{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 @keyframes volCS{0%{transform:translate(-140px,40px)}100%{transform:translate(calc(100vw + 20px),-40px)}}
-@keyframes volCSBoucle{0%{transform:translate(-140px,60px)}16%{transform:translate(calc(min(100vw,440px) + 20px),-10px)}100%{transform:translate(calc(min(100vw,440px) + 20px),-10px)}}
+@keyframes volCSBoucle{0%{transform:translate(-140px,60px)}16%{transform:translate(calc(100vw + 20px),-10px)}100%{transform:translate(calc(100vw + 20px),-10px)}}
 @keyframes volCSApercu{0%{transform:translate(-140px,30px)}60%,100%{transform:translate(380px,-40px)}}
 .amb-araignee{position:fixed;top:56px;right:max(54px,calc(50% - 168px));z-index:61;pointer-events:none;display:flex;flex-direction:column;align-items:center;animation:araignee 9s ease-in-out 2s infinite;transform:translateY(-60px)}
 .amb-araignee i{width:1px;height:60px;background:rgba(40,25,60,.55);margin-bottom:-2px}
