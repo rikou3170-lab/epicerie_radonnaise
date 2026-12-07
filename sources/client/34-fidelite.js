@@ -516,7 +516,8 @@ function FidCarte({ d: t, moi, onFid, compact }) {
           React.default.createElement("span", { className: "niv-b" }, Va(moi).niv.ico, " ", Va(moi).niv.nom),
       ),
       React.default.createElement(RegleTampons, { f: i }),
-      React.default.createElement(GrilleTampons, { f: i, moi, amb: o }),
+      // Noël est un thème « magie » (Re renvoie null) : on le repère à part pour les flocons
+      React.default.createElement(GrilleTampons, { f: i, moi, amb: o || (n2(t.themes)?.id === "noel" ? "noel" : null) }),
       // v2.45 : euros gardés depuis le dernier passage et ce qu'il manque pour le prochain tampon
       moi &&
         moi.reste > 0 &&

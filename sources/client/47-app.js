@@ -606,7 +606,7 @@ function App() {
         onClose: () => Tc(Zn.ref, Zn.statut),
       }),
     !Zn && !X && (y || j.demande) && !h && !M && !v && React.default.createElement(PopupMessage, { d: t }),
-    h && !M && !v && React.default.createElement(PopupFete, { key: h.cle, fete: h, f: t.fidelite, onFin: f, amb: Qe }),
+    h && !M && !v && React.default.createElement(PopupFete, { key: h.cle, fete: h, f: t.fidelite, onFin: f, amb: Qe || (xe?.id === "noel" ? "noel" : null) }),
     o &&
       e &&
       React.default.createElement(FenetreChoix, {
